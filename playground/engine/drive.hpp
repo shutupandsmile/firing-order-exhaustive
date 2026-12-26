@@ -4,7 +4,7 @@
 
 enum Act { FREE, REV, BLIP, PULL, CRUISE, LIMITER, COAST, RECORD };
 
-struct Pedals { std::atomic<double> gas{0}, hold{0}, brake{0}, revs{0}, load{0.25}; std::atomic<int> shift{0}, style{1}, autoShift{1}, neutral{0}, demo{0}, hardLimit{0}, ignition{1}, act{0}, feature{0}; int recordGears = 3; };
+struct Pedals { std::atomic<double> gas{0}, hold{0}, brake{0}, hand{0}, revs{0}, load{0.25}; std::atomic<int> shift{0}, style{1}, autoShift{1}, neutral{0}, demo{0}, hardLimit{0}, ignition{1}, act{0}, feature{0}; int recordGears = 3; };
 
 struct Car {
     std::vector<double> ratio; double fin = 3.5, radius = 0.33, mass = 1500, torque = 500;
@@ -53,6 +53,7 @@ struct Driver {
         if (p.act != act) { act = p.act; at = 0; stage = 0; since = 0; begin(); }
         if (act) { at += dt; ask = 0; if (act != RECORD) p.ignition = on = true; if (!perform(p, brake, neutral, autoShift, on)) act = p.act = 0; }
         const double held = p.demo || act ? 0 : p.revs.load(); if (held > 0) pull = std::max(p.gas.load(), p.load.load());
+        const bool hand = p.hand > 0 && !p.demo && !act; if (hand) brake = std::max(brake, 0.6);      // rear wheels only
         const int style = p.style; const bool hard = p.hardLimit;
         if (const int f = p.feature.exchange(0)) road.add(f, v);
         ax += ((v - lastV) / dt - ax) * std::min(1.0, dt * 18); lastV = v; road.step(v, clampd(ax, -12, 12), dt);
@@ -63,7 +64,8 @@ struct Driver {
         if (state != RUN) { const bool lit = notRunning(e, dt, neutral, brake); e.shifter.gear = neutral ? 0 : gear; e.setThrottle(state == CRANK ? 0.1 * pull : 0); e.follow(rr * e.spec.redline, lit, state == CRANK && restT <= 0, false); return; }
         if (flare > 0) { flare -= dt; rr += (1.75 * idle - rr) * dt / 0.10; neutral = true; }
         if (stumble > 0) { stumble -= dt; e.dry = std::min(0.95, e.dry + 0.35 * std::min(1.0, stumble)); }
-        if (held > 0 && flare <= 0 && shiftT <= 0) holdRevs(e, dt, brake, neutral, ask, style, held / red); else if (neutral) idleRevs(e, dt, brake); else inGear(e, dt, brake, ask, autoShift, style, hard);
+        if (held > 0 && flare <= 0 && shiftT <= 0) holdRevs(e, dt, brake, neutral, ask, style, held / red); else if (hand && !neutral && shiftT <= 0) handbrake(e, dt, brake, ask, autoShift, style); else if (neutral) idleRevs(e, dt, brake); else inGear(e, dt, brake, ask, autoShift, style, hard);
+        if (brake > 0.3 && v < 0.3) v = 0;      // brakes hold the car on any slope
         if (cut) { cutT -= dt; if (cutT <= 0) { cut = false; onT = 0.030 + 0.02 * r.uni(); } }
         else { onT -= dt; if (hard && pull > 0.3 && rr > 0.985 && onT <= 0) { cut = true; cutT = 0.035 + 0.022 * r.uni(); } }
         lazy += (r.bi() - lazy) * dt * 2.2; rr = std::min(1.02, std::max((box.dry + e.sparkOut > 0.02 || stumble > 0 ? 0.62 : 1.0) * idle, rr + lazy * 0.05 * dt));
@@ -75,8 +77,10 @@ struct Driver {
 private:
     Car own; int to = 1, act = 0, stage = 0; double idle = 0.1, red = 6000, shiftT = 0, shiftLen = 0.3, bite = 9, cutT = 0, onT = 0, lazy = 0, clock = 0, up = 1.2, down = 0.7; Rng r;
     double strong = 1, at = 0, since = 0, crankT = 0, crankRpm = 215, beats = 4, turned = 0, flare = 0, assist = 1, shiftUp = .93, shiftDown = .33, wobbleUp = 0, lashT = 0, lastPull = 0;
-    double ax = 0, lastV = 0, runOn = 0, restT = 0, coughT = 0, nextTry = 0, stumble = 0, spinT = 0; int tries = 0;
+    double ax = 0, lastV = 0, runOn = 0, restT = 0, coughT = 0, nextTry = 0, stumble = 0; int tries = 0; bool launch = false;
     double revsAt(int g) const { return (v + spin) * car.ratio[g - 1] * car.fin / car.radius * 60 / (2 * PI) / red; }
+    double rolling(int g) const { return revsAt(g) * v / std::max(0.01, v + spin); }      // the revs without the wheelspin: what a gear change has to go by
+    double gravity() const { return road.on() ? road.plan.gravity : 9.81; }
     double speedAt(int g, double revs) const { return revs * red * 2 * PI / 60 * car.radius / car.fin / car.ratio[g - 1]; }
     void place(int g, double speed) { gear = to = g; v = lastV = speed; spin = ax = 0; shiftT = 0; bite = 9; }
 
@@ -143,8 +147,17 @@ private:
     }
 
     void idleRevs(Engine& e, double dt, double brake) {
+        gear = to = 1; launch = false; shiftT = spin = 0; v = std::max(0.0, v - (3 + 7 * brake * std::min(1.0, 1.2 * road.grip())) * dt); freeRevs(e, dt);
+    }
+    // The handbrake locks the rear wheels with the clutch down, so the engine revs freely. Letting go drops the clutch.
+    void handbrake(Engine& e, double dt, double brake, int ask, bool autoShift, int style) {
+        v = std::max(0.0, v - dt * (0.4 + gravity() * road.slope + 7 * brake * std::min(1.0, 1.2 * road.grip()))); spin = 0; freeRevs(e, dt); launch = true;
+        while (autoShift && gear > 1 && revsAt(gear) < shiftDown) to = --gear;
+        const int next = gear + ask; if (ask && next >= 1 && next <= static_cast<int>(car.ratio.size()) && revsAt(next) < 1) change(e, next, style, 0.2);
+    }
+    void freeRevs(Engine& e, double dt) {
         const double low = idle * box.idleMul * (1 - 0.30 * std::min(1.0, box.dry + 0.8 * e.sparkOut + 0.4 * (stumble > 0))) + 0.10 * box.tug; pull *= box.gasMul * box.power;
-        gear = to = 1; shiftT = spin = 0; v = std::max(0.0, v - (3 + 7 * brake * std::min(1.0, 1.2 * road.grip())) * dt); gas += (pull - gas) * dt / 0.05; lastPull = 0; lashT = 0;
+        gas += (pull - gas) * dt / 0.05; lastPull = 0; lashT = 0;
         if (cut) rr -= dt * 1.2; else if (pull > 0.02) rr += dt * up * pull * std::max(0.0, 1.05 - rr * 0.55) * smooth01((1.03 - rr) / 0.05);
         if (pull <= 0.02 && flare <= 0) rr -= (rr - low) * dt / (rr > low ? down : 0.25);
     }
@@ -160,28 +173,33 @@ private:
 
     void inGear(Engine& e, double dt, double brake, int ask, bool autoShift, int style, bool hard) {
         const int top = static_cast<int>(car.ratio.size()); double g = pull;
+        if (launch && shiftT <= 0) { launch = false; bite = 0; spin = pull > 0.1 ? std::max(0.0, 0.7 * (speedAt(gear, rr) - v)) : 0; }
         if (shiftT > 0) {
             shiftT -= dt; g = to < gear ? 0.55 * (shiftT < shiftLen * 0.6) : style == 2 ? pull : 0;
             const double aim = revsAt(to); rr += (aim + (style ? 0.035 : 0) - rr) * dt / (shiftLen * (style == 2 ? 0.30 : style ? 0.38 : 0.30));
             if (shiftT <= 0) { gear = to; bite = 0; }
-            v = std::max(0.0, v - (0.4 + 0.0006 * v * v + 7 * brake) * dt); lastPull = 0;
+            v = std::max(0.0, v - (0.4 + 0.0006 * v * v + 7 * brake * std::min(1.0, 1.2 * road.grip())) * dt); spin = std::max(0.0, spin - dt * (4 + 14 * rr)); lastPull = 0;
         } else {
             double tq = car.torque * (1.05 - 1.1 * (rr - .62) * (rr - .62) * (rr > .62 ? 1.6 : 1)); if (e.spec.blown == Blown::Turbo) tq *= 0.45 + 0.55 * e.turbo;
             if (cut) tq = -0.35 * car.torque; else if (!hard) tq *= smooth01((1.0 - rr) / 0.055);
             if (MK.starve > 0) tq *= 1 - 0.8 * clampd(MK.starve * e.thirst, 0, 1);
             tq *= box.power * box.gasMul * (1 + 0.8 * box.tug);
             // What the tyres cannot hold spins them: on snow, in mud, and in the air. Pull above 1 only goes as far as they hold.
-            const double k = car.ratio[gear - 1], force = gas * tq * k * car.fin / car.radius * 0.86, held = car.mass * 9.81 * 0.85 * std::min(1.0, 1.15 * road.grip()) * (road.on() ? clampd(road.load[0], 0, 1.4) : 1), heavy = 120 + 60 * k * k, want = strong == 1 || force <= 0 ? force : std::max(std::min(force * strong, .98 * held), force * std::min(1.0, strong));
+            const double k = car.ratio[gear - 1], force = gas * tq * k * car.fin / car.radius * 0.86, held = car.mass * gravity() * 0.85 * std::min(1.0, 1.15 * road.grip()) * (road.on() ? clampd(road.load[0], 0, 1.4) : 1), heavy = 120 + 60 * k * k, want = strong == 1 || force <= 0 ? force : std::max(std::min(force * strong, .98 * held), force * std::min(1.0, strong));
             const double F = spin > 0.02 ? std::min(held, want + heavy * spin / dt) : std::min(want, held);
-            spin = clampd(spin + dt * (want - F) / heavy - (spin > 0.02 && gas < 0.05 ? dt * (4 + 14 * rr) : 0), 0, 60); spinT = spin > 1.5 ? spinT + dt : 0;
+            // On loose ground a spinning wheel digs in, which holds it back more the faster it spins.
+            const double dig = 0.3 * (1 - std::min(1.0, 1.15 * road.grip()));
+            spin = clampd(spin + dt * (want - F * (1 + dig * spin)) / heavy - (spin > 0.02 && gas < 0.05 ? dt * (4 + 14 * rr) : 0), 0, 60);
             const double hold = road.on() ? clampd(road.load[0], 0, 1) : 1, slow = hold * (1 - gas) * rr * 1300 * assist * k * car.mass / 1700;
-            v = std::max(0.0, v + dt * ((F - .42 * v * v - 180 * (v > .1) - slow) / car.mass / (1 + .025 * k * k) - (road.plan.gravity * road.slope * hold + 9.81 * road.drag() * hold * std::min(1.0, v)) - 7 * brake * std::min(1.0, 1.2 * road.grip()) * hold));
+            // At walking pace a hill takes at most part of the pull, so a car that stopped on it always gets away again.
+            const double inert = car.mass * (1 + .025 * k * k); double climb = gravity() * road.slope * hold; if (F > 0) climb = std::min(climb, F / inert * (.6 + .4 * v * v / 12));
+            v = std::max(0.0, v + dt * ((F - .42 * v * v - 180 * (v > .1) - slow) / inert - (climb + 9.81 * road.drag() * hold * std::min(1.0, v)) - 7 * brake * std::min(1.0, 1.2 * road.grip()) * hold));
             slack(e, gas * tq / car.torque - (1 - gas) * rr * 0.35, dt);
             bite += dt; const double tw = revsAt(gear); const bool slipping = gear == 1 && tw < 0.42; const double calm = idle * box.idleMul, aim = std::max(tw, slipping && pull > 0 ? calm + std::max(0.0, 0.42 - calm) * pull : calm);
             const double shake = (style ? .012 : .004) * std::exp(-bite / .16) * std::sin(2 * PI * 8.5 * bite) * (gear < 4 ? 1.4 - .2 * gear : .6);
             rr += (aim + shake + 0.03 * box.tug - rr) * dt / (bite < .12 ? .03 : slipping ? .12 : .012);
             if (cut) rr -= 0.10 * dt;
-            const bool idleUp = autoShift && pull > 0.1 && rr > shiftUp + wobbleUp && (spinT <= 0 || spinT > 0.8), idleDown = autoShift && gear > 1 && bite > 0.5 && rr < (brake > 0 ? std::max(shiftDown, std::min(0.52, shiftUp - .2)) : shiftDown) && revsAt(gear - 1) < shiftUp - .06;
+            const bool idleUp = autoShift && pull > 0.1 && rr > shiftUp + wobbleUp && (spin <= 1.5 || (gear < top && rolling(gear + 1) > shiftDown + .02)), idleDown = autoShift && gear > 1 && bite > 0.5 && (spin > 1.5 ? std::min(rr, rolling(gear) + .08) : rr) < (brake > 0 ? std::max(shiftDown, std::min(0.52, shiftUp - .2)) : shiftDown) && revsAt(gear - 1) < shiftUp - .06;
             if ((ask > 0 || idleUp) && gear < top) change(e, gear + 1, style, 0.3 + 0.7 * pull);
             else if ((ask < 0 || idleDown) && gear > 1 && revsAt(gear - 1) < 1.0) change(e, gear - 1, style, 0.35);
         }

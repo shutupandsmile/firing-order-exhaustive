@@ -7,6 +7,8 @@ Download [`index.html`](index.html) and open it in a current Edge, Chrome or Fir
 | Key | Does |
 |---|---|
 | W / S, or the arrow keys | gas / brake |
+| G | 0 to top speed through every gear |
+| Space | handbrake, with the clutch down: rev it and let go to launch |
 | Q / E | shift down / up |
 | I | stop or start the engine |
 | N, D | neutral, drive for me |
