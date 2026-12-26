@@ -198,6 +198,7 @@ struct EngineSpec {
 
     double crackle = 0.0;                        // pops on the overrun, 0..1
     double exLevel = 1, inLevel = 0.35, mechLevel = 0.18, gearWhine = 0;
+    double dryClutch = 0;                        // rattle of a dry clutch's loose plates, 0..1
     std::array<double, 3> block{{850, 1900, 3600}};      // structure resonances, Hz
 
     double mass = 1400, vmax = 260;              // vehicle
@@ -492,6 +493,7 @@ public:
     Pipe duct;
     OnePole ductTip, inNoise;
     Rng rng;
+    Rng plates{0x5bd1e995u}; double clink = 0; Biquad basket[3];      // see clutchRattle()
 
     double cycle = 720, norm = 1;             // shaft degrees per cycle; scale to 4-stroke degrees
     double Vd = 0, Vc = 0, crankR = 0, rodL = 0, pistonA = 0;
@@ -599,6 +601,7 @@ public:
         tickLp.set(5500); knockHp.set(700); mechLp.set(9000);
         kOpen = lpCoef(25); kClose = lpCoef(spec.shiftTime < 0.1 ? 18 : 11);
         bovLp.set(5200); bovHp.set(900); propLp.set(700); propHp.set(60); whLp.set(9000);
+        basket[0].bandpass(1450, 9, SR); basket[1].bandpass(2350, 12, SR); basket[2].bandpass(3600, 14, SR);
         roadLp.set(260); windLp.set(900); windHp.set(250); scrubLp.set(2600);
         sway.set(2.5); soft.set(2600); wet.set(3500); cheeks.bandpass(250, 1.1, SR);
         sq1.bandpass(815, 14, SR); sq2.bandpass(1240, 11, SR);
@@ -769,19 +772,19 @@ public:
         if (spec.blown == Blown::Turbo) {
             double drive = clampd(exFlow / exFlowRef, 0, 1.6);
             const double came = smooth01((r / red - MK.kick + 0.07) / 0.14); double target = std::min(1.0, std::pow(drive, 0.8) * (0.25 + 0.75 * thr) * (MK.kickOn > 0 ? 0.18 + 0.82 * came : 1));
-            double tau = (target > turbo ? 0.55 - 0.25 * came * MK.kickOn : (spec.bov == Valve::Flutter && MK.fv >= 4 ? 0.62 * MK.len : 0.85)) * spec.spool * MK.spool; spoolUp += (std::max(0.0, target - turbo) / tau - spoolUp) * DT * 12;
+            double tau = std::max(0.02, (target > turbo ? 0.55 - 0.25 * came * MK.kickOn : (spec.bov == Valve::Flutter && MK.fv >= 4 ? 0.62 * MK.len : 0.85)) * spec.spool * MK.spool); spoolUp += (std::max(0.0, target - turbo) / tau - spoolUp) * DT * 12;
             turbo += (target - turbo) * DT / tau;
             boost = spec.boostBar * 1e5 * turbo * turbo;
             if (lastThr - thrLP > (holdRpm ? 0.15 : 0.35) && (spec.bov != Valve::Flutter || MK.fv < 4) && boost > 0.22e5 && (!valve8() && (bovT <= (spec.bov == Valve::BlowOff && MK.bv > 0 ? 0.4 * bovLen : 0) || bovGate < 0.3)) && spec.bov != Valve::None) {
                 bovT = spec.bov == Valve::BlowOff ? 0.55 : 1.0;
                 bovAmp = clampd(boost / (spec.boostBar * 1e5), 0, 1); if (spec.bov == Valve::Flutter) bovT = bovLen = MK.fv == 2 ? MK.len * (0.35 + 0.75 * bovAmp) : 0.95; bovPhase = 0; chopK = 0; chopJ = 1; ++blowoffs;
-                if (spec.bov == Valve::BlowOff) { bovT = bovLen = MK.bv == 6 ? MK.blen * (0.55 + 0.95 * bovAmp) : MK.bv == 3 ? MK.blen * (0.35 + 0.55 * bovAmp) : 0.55; bovGate = 1; if (MK.bv == 0) turbo *= 0.8; }
+                if (spec.bov == Valve::BlowOff) { bovT = bovLen = MK.bv == 6 ? MK.blen * (0.55 + 0.95 * bovAmp) : MK.bv == 3 ? MK.blen * (0.35 + 0.55 * bovAmp) : 0.55; bovGate = 1; }
             }
             if (valve8()) {
                 if (lastThr - thrLP > (holdRpm ? 0.15 : 0.35) && boost > 0.22e5 && (blow8.left <= 0 || blow8.age > 0.4)) { const double full = clampd(boost / (spec.boostBar * 1e5), 0, 1); blow8.open(full, clampd(0.5 + 0.5 * spec.boostBar, 0.6, 2), spec.bov == Valve::Flutter); ++blowoffs; }
                 if (thrLP > 0.3 && thrLP > lastThr) blow8.amp -= blow8.amp * DT / 0.04;      // open throttle: the air has somewhere to go again
                 if (spec.bov == Valve::BlowOff && blow8.left > 0 && blow8.age < 0.03) turbo -= turbo * DT / 0.135;
-            } else if (MK.bv > 0 && spec.bov == Valve::BlowOff && bovT > bovLen - 0.03) turbo -= turbo * DT / 0.135;
+            } else if (spec.bov == Valve::BlowOff && bovT > bovLen - 0.03) turbo -= turbo * DT / 0.135;
             lastThr += (thrLP - lastThr) * DT * 9;
         } else if (spec.blown == Blown::Roots) {
             if (MK.blower8 > 0 && !muteExtras) { const double to = smooth01((pPlenum / PATM - 0.62) / 0.26); blow8.shut += (to - blow8.shut) * DT / (to > blow8.shut ? 0.07 : 0.05); } else blow8.shut = 1;
@@ -1224,12 +1227,23 @@ public:
         if (muteExtras) return;
 
         if (!spec.flap) { if (!crank8.ready) crank8.init(spec); mech += 1.8 * crank8.run(starter > 0, omega, thetaDeg); }
+        if (spec.dryClutch > 0) mech += clutchRattle();
         if (spec.gearWhine > 0 && gear > 0 && !spec.propeller) {            // straight-cut gears
             phGear += wheel * gTop * (1.6 + 0.12 * gear) * 7.0 * DT;
             if (phGear > 2 * PI) phGear -= 2 * PI * std::floor(phGear / (2 * PI));
             const double l = 0.3 + clampd(std::fabs(shaftT) / peakTorque, 0, 1);
             mech += (std::sin(phGear) + 0.4 * std::sin(2 * phGear)) * spec.gearWhine * l * 0.05 * clampd(vel / 25, 0, 1);
         }
+    }
+    // From Firing Order 1.4.0, by rftek. Loose plates clink in their basket until torque presses them against it.
+    // Above idle they are flung outwards and go quiet. The page sets the revs itself, so the gas stands in for the torque.
+    double clutchRattle() {
+        const double idleW = spec.idle * 2 * PI / 60, loose = shifter.gear > 0 ? 1 - clampd(4 * want, 0, 1) : 1;
+        const double slow = 1 - smooth01((omega / idleW - 1.3) / 2.7);
+        if (plates.uni() < DT * omega * 0.9 * (1 + 0.8 * std::cos(thetaDeg * PI / 180))) clink += 0.2 + 0.8 * plates.uni();
+        clink -= clink * DT * 6000;
+        const double y = basket[0].run(clink) + 0.7 * basket[1].run(clink) + 0.4 * basket[2].run(clink);
+        return y * spec.dryClutch * loose * slow * 0.55 * gMech;
     }
     double roadSound() {
         if (muteExtras || spec.propeller) return 0;

@@ -68,6 +68,25 @@ static const std::vector<SmallEngine>& smallEngines() {
             s.steep = 1.2; s.crackle = 0.3; s.runnerLen = 0.14; s.plenum = 1.2; s.ductLen = 0.26; s.inLevel = 0.59; s.mechLevel = 0.35; s.airHz = 7411; s.exNoise = 1.85;
             s.mass = 600; s.vmax = 140; s.gears = 5; s.spread = 3.6; s.shiftTime = 0.25; s.block = {{1100, 2400, 4500}}; s.grip = 0.65; s.squeal = 0.6;
         });
+        add("monster", "rftek", "Dry-clutch V-twin", "904 cc motorbike, the clutch rattles at idle", [](EngineSpec& s) {
+            // 90 degrees, one shared crankpin: firing gaps of 270 and 450 degrees.
+            s.cyl = layout({0, 270}, {0, 1}, {0.55, 0.72});
+            s.litres = 0.904; s.boreStroke = 1.353; s.compression = 9.2; s.idle = 1200; s.redline = 9000; s.inertia = 0.055;
+            s.breath = 1.8; s.friction = 0.6; s.evo = 122; s.evc = 380; s.ivo = 340; s.ivc = 592; s.burnVar = 0.07; s.burnDur = 60; s.headerDia = 0.0375;
+            s.exhaust = {{0.55, 0.0375, 11000, 0.98}, {0.42, 0.095, 6500, 0.95}, {0.08, 0.042, 12000, 0.99}};
+            s.crossAfter = 0; s.crossMix = 0.40; s.steep = 1.25; s.exNoise = 1.2; s.crackle = 0.40;
+            s.runnerLen = 0.18; s.plenum = 0.8; s.ductLen = 0.18; s.inLevel = 0.45; s.mechLevel = 0.28; s.dryClutch = 0.4;
+            s.mass = 280; s.vmax = 208; s.gears = 6; s.spread = 2.9; s.shiftTime = 0.14; s.block = {{950, 2100, 4100}}; s.grip = 0.95; s.squeal = 0.7; s.pedalTime = 0.14;
+        });
+        add("duke", "Roque", "Offset-crank Twin", "799 cc motorbike, a V-twin beat from an inline twin", [](EngineSpec& s) {
+            // Crankpins 75 degrees apart give firing gaps of 285 and 435 degrees.
+            s.cyl = layout({0, 285}, {0, 0}, {0.42, 0.50});
+            s.litres = 0.799; s.boreStroke = 1.34; s.compression = 12.7; s.rodRatio = 1.9; s.idle = 1400; s.redline = 10000; s.inertia = 0.045;
+            s.breath = 1.2; s.evo = 118; s.evc = 386; s.ivo = 334; s.ivc = 606; s.friction = 1.3; s.burnVar = 0.035; s.headerDia = 0.041;
+            s.exhaust = {{0.48, 0.046, 11500, 0.985}, {0.36, 0.088, 5000, 0.93}, {0.14, 0.050, 10500, 0.97}};
+            s.steep = 1.18; s.exNoise = 0.92; s.crackle = 0.22; s.runnerLen = 0.17; s.plenum = 1.8; s.ductLen = 0.32; s.inLevel = 0.43; s.mechLevel = 0.17; s.gearWhine = 0.08;
+            s.mass = 189; s.vmax = 230; s.gears = 6; s.spread = 2.7; s.shiftTime = 0.07; s.block = {{950, 2100, 4100}}; s.grip = 0.95; s.squeal = 0.7; s.pedalTime = 0.13;
+        });
         return l;
     }();
     return list;
