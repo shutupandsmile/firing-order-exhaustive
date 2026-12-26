@@ -1,0 +1,237 @@
+{
+ "title": "EXHAUSTive edition",
+ "cars": [
+  {
+   "name": "Sabbath",
+   "body": "sabbath",
+   "engine": "fumes:Inline4",
+   "say": "Inline-four",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Caro",
+   "body": "caro",
+   "engine": "fumes:Inline3",
+   "say": "Inline-three",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Cub",
+   "body": "cub",
+   "engine": "fumes:Inline3",
+   "say": "Inline-three",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Flakwagon",
+   "body": "flakwagon",
+   "engine": "fumes:Inline3",
+   "say": "Inline-three",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Warthog",
+   "body": "warthog",
+   "engine": "fumes:Inline3",
+   "say": "Inline-three",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Cricket",
+   "body": "cricket",
+   "engine": "fumes:Boxer4",
+   "say": "Boxer-four",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Griffin",
+   "body": "griffin",
+   "engine": "fumes:Crossplane4",
+   "say": "Crossplane four",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Beta",
+   "body": "beta",
+   "engine": "fumes:V6",
+   "say": "V6",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Tartarus",
+   "body": "tartarus",
+   "engine": "fumes:V8Classic",
+   "say": "Classic V8",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Warhorse",
+   "body": "warhorse",
+   "engine": "fumes:V8Classic",
+   "say": "Classic V8",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Polon",
+   "body": "polon",
+   "engine": "fumes:V8Sport",
+   "say": "Sport V8",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Jook",
+   "body": "jook",
+   "engine": "fumes:Diesel3",
+   "say": "Diesel three",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Unitrack",
+   "body": "unitrack",
+   "engine": "fumes:Diesel4",
+   "say": "Diesel four",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  },
+  {
+   "name": "Lavetan",
+   "body": "lavetan",
+   "engine": "fumes:Diesel60",
+   "say": "Diesel V6",
+   "off": [
+    "less",
+    "tone",
+    "pops",
+    "throat"
+   ],
+   "on": [
+    "gamepop"
+   ],
+   "style": 1
+  }
+ ],
+ "carsTitle": "FUMES cars",
+ "carsNote": "engines rebuilt with this simulator",
+ "enginesTitle": "Remade FUMES engines",
+ "gravity": 19.62,
+ "about": [
+  "The FUMES engines here are rebuilt from how the game sets up its own: number of cylinders, firing order, revs and how strong each cylinder is. The sound itself is calculated live, and the cars are drawn by hand after the ones in the game. No recordings, models, pictures or code from FUMES are included.",
+  "This is a fan-made toy. It is not made or endorsed by the developers of FUMES. FUMES and its cars belong to its developers."
+ ]
+}

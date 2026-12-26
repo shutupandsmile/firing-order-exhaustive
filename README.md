@@ -1,3 +1,26 @@
+# Firing Order: EXHAUSTive edition
+
+A fork of [Firing Order](https://github.com/Meenic/firing-order) by Meenic with a playground that runs in your browser. Pick a car, click on its parts, and make it sound better, or much worse.
+
+![The playground: a car on a rocky trail, with the settings for its wheels and body](media/playground.png)
+
+**Try it:** download [`playground/index.html`](playground/index.html) ("Download raw file") and open it in Edge, Chrome or Firefox. Nothing to install.
+
+- Turbo flutter, blow-offs, crackle, superchargers and gearboxes you can tune, on any engine
+- Loose engine mounts, bad wiring, cold starts, rattling junk and other ways to ruin a car
+- Roads, weather, bumps and jumps that shake all of it
+- 11 engines and 14 cars remade from FUMES
+
+How it works and how to build it: [playground/README.md](playground/README.md).
+
+**Two branches:** `main` has everything. `core` is the same playground without anything from FUMES, for merging or for your own fork. The FUMES parts are all in [`playground/pack`](playground/pack).
+
+This is a fan-made toy, not made or endorsed by the developers of FUMES. FUMES and its cars belong to its developers.
+
+The original program is unchanged, and its readme follows.
+
+---
+
 # Firing Order
 
 Engines you can drive from your terminal. Every sound is simulated live in C++, with no audio samples and no third-party libraries.
