@@ -24,7 +24,7 @@ function scene(t){requestAnimationFrame(scene);const cv=$('scene'),dpr=devicePix
   c.setTransform(dpr,0,0,dpr,0,0);drawBackdrop(c,W,H,S,x,weather);const g=d.h,left=d.i*.25,at=drawGround(c,W,H,S,X,Y,x,d,kind,weather);
   if(!still){if(d.state&&Math.random()<dt*(6+50*gasNow))puffs.push({x:x+partPlaces(body).exhaust[0]-.5,y:z+R+.02+lift-2.1*pitch,s:.07+.1*gasNow,a:.42,vx:-1.2-2*gasNow,vy:.3});if(kind>2&&d.kmh>15&&!d.air&&Math.random()<dt*(d.kmh*.5+d.spin))puffs.push({x:x-1.5,y:w[0]+.05,s:.12,a:.4,vx:-1-Math.random(),vy:.6+Math.random(),dust:1})}
   smoke(c,X,Y,S,dt,d,weather);
-  const cy=Y(z+R),tilt=-Math.atan(pitch);turned+=d.kmh/3.6/R*dt;if(d.state)crank+=dt*(2+d.rpm*.004);slipped+=(d.kmh+d.spin)/3.6/R*dt;
+  const cy=Y(z+R),tilt=-Math.atan(pitch);turned+=d.kmh/3.6/R*dt;if(d.state)crank+=dt*(2+d.rpm*.004);if(!hand)slipped+=(d.kmh+d.spin)/3.6/R*dt;
   drawShadow(c,S,X,Y,x,at,(body.axles?.at(-1)??1.3)+.7,Math.max(0,z-(w[0]+w[1])/2+(d.air?.3:0)));c.save();c.translate(cx,cy);c.rotate(tilt);drawBody(c,body,S,lift);const p=drawParts(c,S,body,e,lift);c.restore();
   const axles=body.axles??[-1.3,1.3];if(big){c.strokeStyle='#4b3a31';c.lineWidth=.07*S;c.beginPath();for(const q of axles){c.moveTo(X(x+q),Y(w[0]+(w[1]-w[0])*(q+1.3)/2.6+R));c.lineTo(X(x+q*.35),cy-(SILL+lift-.05)*S)}c.stroke();for(const q of axles){const x0=X(x+q),y0=Y(w[0]+(w[1]-w[0])*(q+1.3)/2.6+R),y1=cy-(SILL+lift+.12)*S;for(const[width,color]of[[.075,'#1f1a17'],[.045,'#c08a2e']]){c.lineWidth=width*S;c.strokeStyle=color;c.beginPath();for(let k=0;k<=8;k++)c.lineTo(x0+(k%2?.07:-.07)*S,y0+(y1-y0)*k/8);c.stroke()}}}
   for(const q of axles)drawWheel(c,X(x+q),Y(w[0]+(w[1]-w[0])*(q+1.3)/2.6+R),R*S,q<0?slipped:turned,big);

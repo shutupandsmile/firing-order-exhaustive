@@ -18,7 +18,7 @@ struct Player {
     void set(const std::string& body) {
         Message m(body, current); Pedals& p = pedals; double x = 0; const auto has = [&](const char* k) { const auto i = m.all.find(k); if (i == m.all.end()) return false; x = i->second; return true; };
         if (has("seed")) seed = static_cast<unsigned>(clampd(x, 0, 4e9));
-        if (has("gas")) p.gas = clampd(x, 0, 1); if (has("hold")) p.hold = clampd(x, 0, 1); if (has("brake")) p.brake = clampd(x, 0, 1); if (has("revs")) p.revs = std::max(0.0, x); if (has("load")) p.load = clampd(x, 0, 1); if (has("shift")) p.shift = x > 0 ? 1 : -1;
+        if (has("gas")) p.gas = clampd(x, 0, 1); if (has("hold")) p.hold = clampd(x, 0, 1); if (has("brake")) p.brake = clampd(x, 0, 1); if (has("hand")) p.hand = x > 0; if (has("revs")) p.revs = std::max(0.0, x); if (has("load")) p.load = clampd(x, 0, 1); if (has("shift")) p.shift = x > 0 ? 1 : -1;
         if (has("style")) p.style = static_cast<int>(clampd(x, 0, 2)); if (has("auto")) p.autoShift = x > 0; if (has("neutral")) p.neutral = x > 0; if (has("demo")) p.demo = x > 0; if (has("hard")) p.hardLimit = x > 0;
         if (has("mic")) { mic = static_cast<int>(clampd(x, 0, 3)); fresh = true; } if (has("volume")) volume = clampd(x, 0, 1); if (has("ignition")) { p.act = 0; p.ignition = x > 0; }
         if (has("act")) p.act = static_cast<int>(clampd(x, 0, COAST)); if (has("feature")) p.feature = static_cast<int>(clampd(x, 1, 2));
