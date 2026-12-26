@@ -6,7 +6,7 @@ Engines you can drive from your terminal. Every sound is simulated live in C++, 
 
 **Demo** (starts muted, so turn the sound on):
 
-https://github.com/user-attachments/assets/4a88ed44-8601-4b6a-887e-7a305bb086c0
+https://github.com/user-attachments/assets/eb2bb415-10ad-444c-85fb-15b460aa483c
 
 ## Download
 
@@ -111,6 +111,31 @@ cl /O2 /std:c++17 /EHsc /utf-8 firing-order.cpp
 CMake puts the program in `build/`, or in `build\Release\` with Visual Studio. The direct commands put it in the current folder.
 
 Keep optimisation on. An unoptimised build may be too slow for live sound. `./firing-order --test` checks every engine on your computer.
+
+## Use it in your own program
+
+A game can include the simulation and drive an engine with its own car. Nothing here opens a window or a sound device: you ask for samples when you need them.
+
+```cpp
+#define FIRING_ORDER_NO_APP
+#include "firing-order.cpp"             // in one source file of your program
+
+std::atomic<double> rpm{900}, gas{0};   // your game writes these, from any thread
+
+Engine engine(makeEngines()[0]);        // or your own EngineSpec. Takes a moment, so not on the audio thread
+Studio studio;                          // microphone and volume
+
+// Call engine.warmStart() once before the sound starts, then fill stereo 48 kHz buffers on the audio thread.
+void audioCallback(float* stereo, int frames) {
+    flushDenormals();
+    engine.hold(rpm, gas, false, true, 1.0 / 60);   // spark cut, ignition, and seconds to glide to the new speed
+    studio.render(engine, stereo, frames);
+}
+```
+
+- `hold()` and `render()` use no locks and no memory allocation. Call everything on `Engine` from the audio thread.
+- The glide hides the steps between your updates. Set it to the time between two of them, or a bit more.
+- `click()` plays a gear going in, and `setFiring()` makes a cylinder misfire.
 
 ## Add your own engine
 
