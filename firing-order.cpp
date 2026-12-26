@@ -500,7 +500,7 @@ private:
     double fresh = 0;                             // 1 = the plain mix while cranking, gone 1.5 s after the engine runs
     double still = 1;                             // 0 once the engine is off and has stopped
     double air = 1, hush = 1, warm = 1, calm = 0.2, rush = 0, rushRef = 1, exDull = 1, exBright = 1, inDull = 1, inBright = 1;     // flow noise, see stepExhaust()
-    double heat = 0.4, torqueLP = 0, peakTorque = 100;
+    double heat = 0.4, torqueLP = 0, peakTorque = 100, dragK = 0;
     bool   ignition = false;
     bool   firstFuel = false;
     double plate = 1;                             // eases the throttle open after a restart, 0 while switched off
@@ -640,6 +640,13 @@ private:
         gEx = 1 / std::sqrt(e / k + 1e-12);
         gIn = 1 / std::sqrt(i / k + 1e-12);
         gMech = 1 / std::sqrt(m / k + 1e-12);
+        // Air drag: what the engine really pulls near the redline holds the car just below its top speed.
+        const int more = static_cast<int>(SR * 0.4);
+        double pull = 0;
+        t.omega = spec.redline * 0.97 * 2 * PI / 60;
+        for (int s = 0; s < more; ++s) { double a, b, c, d; t.step(a, b, c, d); if (s >= more / 2) pull += t.torqueLP / (more - more / 2); }
+        const double top = 0.97 * spec.vmax / 3.6;
+        dragK = std::max(0.2 * peakTorque * gTop, pull * 0.94 * gTop - 0.12 * spec.mass) / (top * top);
     }
     bool muteExtras = false;
 
@@ -1250,7 +1257,6 @@ private:
         slip = (wheel - vel) / std::max(1.5, std::max(wheel, vel));
         tyreF = m * 9.81 * spec.grip * std::sin(1.5 * std::atan(8.5 * slip));
         const double stop = brake * std::min(9.0, spec.grip * 10.5) * m;
-        const double top = spec.vmax / 3.6, dragK = peakTorque * 0.85 * gTop / (top * top);
         const double before = vel;
         wheel += DT / mw * (drive - tyreF - 0.35 * stop * clampd(wheel * 8, 0, 1));
         vel   += DT / m * (tyreF - 0.65 * stop * clampd(vel * 8, 0, 1) - 0.12 * m * clampd(vel * 4, 0, 1) - dragK * vel * vel);
