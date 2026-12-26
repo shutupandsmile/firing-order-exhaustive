@@ -3,7 +3,7 @@
 const MOTORS={0:['v','#c8502c','filter'],agg:['v','#2f2b28','filter'],1:['v','#b8321f','box'],2:['v','#b02418','box'],3:['v','#2f2b28','box'],4:['v','#8e2f25','box'],5:['v','#2f2b28','stacks'],6:['flat','#4a4541','fan'],
   7:['line','#8d959a','box'],8:['line','#b8321f','box'],9:['line','#b8321f','box'],10:['flat','#3f6f8f','box'],11:['rotary','#9aa1a3','stacks'],12:['twin','#b9b0a2'],13:['line','#2f2b28','stacks'],14:['single','#c8502c'],15:['line','#c9a23a','box'],
   16:['radial','#4a4541'],17:['v','#2f2b28','box'],18:['cushion','#d9869a'],19:['line','#2f2b28','box'],20:['v','#2f6aa0','filter'],21:['v','#c8502c','filter'],22:['v','#2f2b28','box'],
-  aircooled:['flat','#4a4541','fan'],fartcan:['line','#b8321f','filter'],flathead:['line','#4a4541','filter'],tractor:['flat','#55813f','filter'],smoker:['bike','#4f7a8c','stacks'],flattwin:['flat','#8d959a','fan'],oldbike:['bike','#c9a23a','stacks'],...PACK.motors};
+  aircooled:['flat','#4a4541','fan'],fartcan:['line','#b8321f','filter'],flathead:['line','#4a4541','filter'],tractor:['flat','#55813f','filter'],smoker:['bike','#4f7a8c','stacks'],flattwin:['flat','#8d959a','fan'],oldbike:['bike','#c9a23a','stacks'],monster:['twin','#b9b0a2'],duke:['bike','#d9702b','box'],...PACK.motors};
 const motorOf=e=>MOTORS[e.id]??[e.cyl>5?'v':'line','#b5482a','box'];
 
 // Drawing tools in metres, y up. Shapes are lit from above and get an outline.

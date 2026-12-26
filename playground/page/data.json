@@ -1087,6 +1087,34 @@
    },
    "body": "hatch",
    "say": "Wrong engine, wrong car"
+  },
+  {
+   "name": "Rattling V-twin",
+   "engine": "monster",
+   "style": 1,
+   "am": {
+    "junk": 1.2
+   },
+   "road": {
+    "kind": 2,
+    "weather": 0
+   },
+   "body": "hatch",
+   "say": "That rattle is the clutch"
+  },
+  {
+   "name": "Twin swap",
+   "engine": "duke",
+   "style": 1,
+   "am": {
+    "wires": 1.2
+   },
+   "road": {
+    "kind": 0,
+    "weather": 0
+   },
+   "body": "hatch",
+   "say": "Two cylinders, uneven beat"
   }
  ]
 }

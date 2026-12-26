@@ -14,6 +14,8 @@ Download [`index.html`](index.html) and open it in a current Edge, Chrome or Fir
 | P, J | hit a pothole, jump (needs a road and some speed) |
 | Ctrl+Z | undo |
 
+**Load test:** move this slider and the engine stays at those revs, like on a test bench. "Hold gas" below it then becomes "Load": 0% is engine braking, around 20% is cruising, 100% is flat out up a hill. The gas pedal gives full load while you press it.
+
 Load/save keeps setups in your browser, or in a file you can share. Record makes a WAV of the same fixed drive every time, so two setups are easy to compare.
 
 ## What it adds to the simulator
@@ -37,7 +39,7 @@ Every change has its own switch, and most have a slider. "All changes…" in the
 | `engine/round8.hpp`, `wear.hpp`, `loose.hpp`, `thump.hpp` | the sounds: turbo and pops, wear, things that bang, piston thumps |
 | `engine/web.cpp`, `rig.hpp`, `export.hpp`, `eq.hpp` | what the page talks to, WAV export, equalizer |
 | `engine/hum.hpp` | the steady rev whine and engine whir many games use, calculated from a list of notes |
-| `engine/small.hpp` | seven small, rough engines from Firing Order and its forks |
+| `engine/small.hpp` | nine small, rough engines from Firing Order and its forks |
 | `engine/pack.hpp` | loads the engines of a pack, if there is one |
 | `page/` | the page: plain JavaScript and CSS, no libraries |
 | `pack/` | optional: engines and cars from one game, see below |
@@ -74,6 +76,8 @@ The engines under "Small and rough" were made by other people for [Firing Order]
 |---|---|---|
 | Air-cooled Flat-four | Roman Pushkin | VW Type 1 Flat-four, [Meenic/firing-order](https://github.com/Meenic/firing-order) |
 | Fart Can Four | mamanakis | 2 AM Fart Can Civic, [Meenic/firing-order](https://github.com/Meenic/firing-order) |
+| Dry-clutch V-twin | rftek | Ducati Monster 900, [Meenic/firing-order](https://github.com/Meenic/firing-order) |
+| Offset-crank Twin | Roque | KTM 790 Duke, [Meenic/firing-order](https://github.com/Meenic/firing-order) |
 | Antique Flathead Four, Two-popper Tractor | au12 | Ford Model T, John Deere B, [au12/Manifold](https://github.com/au12/Manifold) |
 | Two-stroke Triple, Air-cooled Flat Twin, Old Air-cooled Four | deoviron3d | Mach IV Triple, BMW Boxer Twin, Honda CB750 Four, [deoviron3d/firing-order](https://github.com/deoviron3d/firing-order) |
 
