@@ -36,6 +36,8 @@ Every change has its own switch, and most have a slider. "All changes…" in the
 | `engine/drive.hpp`, `road.hpp`, `shitbox.hpp` | driving, the road and suspension, and what a worn car does with them |
 | `engine/round8.hpp`, `wear.hpp`, `loose.hpp`, `thump.hpp` | the sounds: turbo and pops, wear, things that bang, piston thumps |
 | `engine/web.cpp`, `rig.hpp`, `export.hpp`, `eq.hpp` | what the page talks to, WAV export, equalizer |
+| `engine/hum.hpp` | the steady rev whine and engine whir many games use, calculated from a list of notes |
+| `engine/small.hpp` | seven small, rough engines from Firing Order and its forks |
 | `engine/pack.hpp` | loads the engines of a pack, if there is one |
 | `page/` | the page: plain JavaScript and CSS, no libraries |
 | `pack/` | optional: engines and cars from one game, see below |
@@ -60,9 +62,22 @@ A folder named `pack` adds the engines and cars of a game. Without it, everythin
 |---|---|
 | `pack/engines.hpp` | `packEngines()`: a list of `PackEngine` (see `engine/pack.hpp`), with ids like `mygame:V8` |
 | `pack/bodies.js` | side views of the cars, added to `BODIES` (see `page/cars.js`) |
-| `pack/pack.json` | the car list, the headings, the gravity in m/s² and the text for the About box |
+| `pack/pack.json` | the car list, the headings, the gravity in m/s², the text for the About box and, optionally, `vanilla`: which switches the game itself does not have (`off`), which it does (`on`), and extra ones per engine (`engines`). That adds a Vanilla tick box, on by default. `motors` says what each engine looks like (see `page/motors.js`) |
 
 All three files are needed. Build again after adding, changing or deleting the folder.
+
+## Credits
+
+The engines under "Small and rough" were made by other people for [Firing Order](https://github.com/Meenic/firing-order) and its forks, all under the MIT license:
+
+| Engine here | Made by | Original |
+|---|---|---|
+| Air-cooled Flat-four | Roman Pushkin | VW Type 1 Flat-four, [Meenic/firing-order](https://github.com/Meenic/firing-order) |
+| Fart Can Four | mamanakis | 2 AM Fart Can Civic, [Meenic/firing-order](https://github.com/Meenic/firing-order) |
+| Antique Flathead Four, Two-popper Tractor | au12 | Ford Model T, John Deere B, [au12/Manifold](https://github.com/au12/Manifold) |
+| Two-stroke Triple, Air-cooled Flat Twin, Old Air-cooled Four | deoviron3d | Mach IV Triple, BMW Boxer Twin, Honda CB750 Four, [deoviron3d/firing-order](https://github.com/deoviron3d/firing-order) |
+
+The tractor, the triple, the flat twin and the old four have the weight and gears of a small car here, so they can be driven in this page.
 
 ## License
 

@@ -151,7 +151,7 @@ static inline double valveFlow(double Pc, double Tc, double V, double Pp, double
 //  3. ENGINE DESCRIPTION
 // =============================================================================
 
-struct Mock { double life=1, noise=0.26, whine=1, flut=1, rate=1, len=1, pitch=1, agc=0.46, grow=1, drift=1, gust=1, fix=1, kick=0.42, spool=1, breath=1, blen=1, bpitch=1, drv=0, box=1, gw=1, hiss=0.26, puls=1, jet=0.4, turb=1, mech=1, tone=1, fill=1, dist=0; unsigned seed=0;
+struct Mock { double life=1, noise=0.26, whine=1, flut=1, rate=1, len=1, pitch=1, agc=0.46, grow=1, drift=1, gust=1, fix=1, kick=0.42, spool=1, breath=1, blen=1, bpitch=1, drv=0, box=1, gw=1, hiss=0.26, puls=1, jet=0.4, turb=1, mech=1, tone=1, fill=1, dist=0, revwhine=0, hum=0; unsigned seed=0;
     double beat=0, miss=0, leak=0, rattle=0, tick=0, belt=0, dust=0, gamepop=0, box4=0, pops=1, wobl=1, open=1, calm=1, thin=1, lift=1, blowLift=1, kickOn=1, rich=1, soft=1, rush=0.156, blowNoise=0.9, blowGain=1.9, clean=1; int fv=6, bv=6, sv=5;
     double whistle8=0, blower8=0, tone8=1, whine8=1, hiss8=1, pops8=0, drone8=0, starve=0, diesel8=0, lash=0;
     double mounts=0, floor=0, slosh=0, wires=0, junk=0, thump=0, badstart=0, cold=0, wet=0, tyres=0; };
@@ -428,7 +428,7 @@ public:
     }
     double rpm() const { return omega * 60 / (2 * PI); }
 
-    double road = 0, surge = 0, whine = 0;             // tyres and wind, a fifth microphone signal written by step()
+    double road = 0, surge = 0, whine = 0, surgeLevel = 1;             // tyres and wind, a fifth microphone signal written by step()
 
     // One simulation step. Fills the exhaust (stereo), intake and mechanical signals.
     void step(double& exL, double& exR, double& in, double& mech) {
@@ -1721,7 +1721,7 @@ public:
                         const double sh = std::tanh(0.55 * u), dirt = 1 - 0.85 * smooth01((n - 0.35) / 0.35);
                         MK.drv = 0.55; s[c] += MK.grow * big * (1.15 * lo + 0.75 * dirt * ref * growHi[c].run(sh * sh * 1.5 + sh));
                     } else { MK.drv += 0.0005 * (std::fabs(lo * 1.6) - MK.drv); s[c] += MK.grow * big * (1.3 * lo + 0.9 * growHi[c].run(t2 * t2 * 1.5 + t2)); } } }
-                L = s[0] + near + 0.6 * s[4] + 0.42 * e.surge + e.boxOut + 0.55 * (1 - nearShare) * MK.whine * e.whine * (e.spec.blown == Blown::Roots ? MK.blowGain : 1.0); R = s[1] + near + 0.6 * s[4] + 0.42 * e.surge + e.boxOut + 0.55 * (1 - nearShare) * MK.whine * e.whine * (e.spec.blown == Blown::Roots ? MK.blowGain : 1.0); wet = 0.16;
+                L = s[0] + near + 0.6 * s[4] + 0.42 * e.surgeLevel * e.surge + e.boxOut + 0.55 * (1 - nearShare) * MK.whine * e.whine * (e.spec.blown == Blown::Roots ? MK.blowGain : 1.0); R = s[1] + near + 0.6 * s[4] + 0.42 * e.surgeLevel * e.surge + e.boxOut + 0.55 * (1 - nearShare) * MK.whine * e.whine * (e.spec.blown == Blown::Roots ? MK.blowGain : 1.0); wet = 0.16;
                 exEnergy += s[0] * s[0] + s[1] * s[1]; nearEnergy += 2 * near * near;
             }
             else if (m == 1) { double x = 1.5 * s[2] + 2.6 * s[3] + 0.3 * s[4]; L = 0.45 * exLp[0].run(s[0]) + x; R = 0.45 * exLp[1].run(s[1]) + x; wet = 0.10; }

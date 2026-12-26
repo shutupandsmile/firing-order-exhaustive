@@ -8,7 +8,7 @@ static EngineSpec applyBuild(EngineSpec s, const Settings& b) {
     s.litres = clampd(s.litres * pick(b, "b.litres", 1, .5, 2), .05, 40);
     s.redline = clampd(s.redline * pick(b, "b.redline", 1, .6, 1.5), 1200, 20000);
     s.idle = clampd(s.idle * pick(b, "b.idle", 1, .5, 1.8), 250, std::min(s.redline * .6, 5000.0));
-    s.compression = clampd(s.compression * pick(b, "b.compression", 1, .6, 1.4), 6, 22);
+    s.compression = clampd(s.compression * pick(b, "b.compression", 1, .6, 1.4), 4, 22);
     s.burnVar = clampd(s.burnVar * pick(b, "b.uneven", 1, 0, 2.5), 0, .25);
     s.evo = clampd(s.evo + pick(b, "b.timing", 0, -40, 40), 80, 170);
     s.headerDia = clampd(s.headerDia * pick(b, "b.pipes", 1, .5, 2), .015, .15);
@@ -27,12 +27,12 @@ static EngineSpec applyBuild(EngineSpec s, const Settings& b) {
     return s;
 }
 
-struct Gearing { int gears = 0; double ratio[10]{}, fin = 0, up = .93, down = .33; };
+struct Gearing { int gears = 0; double ratio[10]{}, fin = 0, up = .93, down = .33, pull = 1; };
 
 static Gearing readGearing(const Settings& s, const std::string& list) {
     Gearing g; std::istringstream in(list); std::string one;
     while (g.gears < 10 && std::getline(in, one, ',')) { const double r = std::atof(one.c_str()); if (std::isfinite(r) && r > .02 && r < 60) g.ratio[g.gears++] = r; }
-    g.fin = pick(s, "g.fin", 0, 0, 40); g.up = pick(s, "g.up", .93, .4, .985); g.down = std::min(g.up - .1, pick(s, "g.down", .33, .12, .8)); return g;
+    g.fin = pick(s, "g.fin", 0, 0, 40); g.up = pick(s, "g.up", .93, .4, .985); g.down = std::min(g.up - .1, pick(s, "g.down", .33, .12, .8)); g.pull = pick(s, "g.pull", 1, .5, 10); return g;
 }
 
 // 0 to 100 % scales the engine's own value; above that it climbs to `top` times it, or by `least` for engines that have none.
@@ -45,5 +45,6 @@ static void applyMix(Engine& e, const EngineSpec& own, const Settings& m, int mi
     e.spec.exLevel = slide(own.exLevel, pick(m, "mx.exhaust", 1, 0, 2), 2, 0, 4);
     e.spec.inLevel = slide(own.inLevel, pick(m, "mx.intake", 1, 0, 2), 5 * near2, 1.2 * near2, 4 * near2);
     e.spec.mechLevel = slide(own.mechLevel, pick(m, "mx.mech", 1, 0, 2), 6 * near2, .8 * near2, 4 * near2);
-    e.spec.whistle = slide(own.whistle, pick(m, "mx.blow", 1, 0, 2), 4, 0, 6);
+    const double blow = pick(m, "mx.blow", 1, 0, 2);
+    e.spec.whistle = slide(own.whistle, blow, 4, 0, 6); e.surgeLevel = slide(1, blow, 2.5, 0, 2.5);
 }

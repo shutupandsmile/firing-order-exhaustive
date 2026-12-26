@@ -49,6 +49,8 @@ static void applySwitches(const Settings& s) {
     MK.beat = on("beat") ? wear : 0; MK.miss = on("miss") ? 0.05 * wear * am("miss") : 0; MK.leak = on("leak") ? wear : 0;
     MK.rattle = on("rattle") ? wear * am("rattle") : 0; MK.tick = on("tick") ? wear * am("rattle") : 0; MK.belt = on("belt") ? wear * am("rattle") : 0;
     MK.dust = on("dust") ? std::min(1.0, am("dust")) : 0; MK.gamepop = on("gamepop") ? am("gamepop") : 0;
+    // round 10: steady sounds from games
+    MK.revwhine = on("revwhine") ? am("rw") : 0; MK.hum = on("hum") ? am("hum") : 0;
     // round 9: the shitbox. Damage makes all of it worse.
     const double hurt = on("hurt") ? am("hurt") : 0, worse = 1 + hurt; const auto fault = [&](const char* k) { return on(k) ? std::min(3.0, am(k) * worse) : 0.0; };
     MK.mounts = fault("mounts"); MK.floor = fault("floor"); MK.slosh = on("slosh") ? std::min(2.0, am("slosh")) : 0; MK.wires = fault("wires"); MK.junk = fault("junk"); MK.thump = fault("thump");

@@ -2,13 +2,15 @@
 let sayT,state=2,act=0,gas=0,brk=0,startedOnce=false;
 function say(t,bad){clearTimeout(sayT);$('say').textContent=t;$('say').className=bad?'bad':'';sayT=setTimeout(()=>$('say').textContent='',bad?12000:5000)}
 function draw(){const s=cur();for(const k in tags){tags[k].classList.toggle('sel',panel===k);press(tags[k],panel===k)}press($('mixb'),panel==='mix');bench();
-  $('car').replaceChildren(el('b',{textContent:carName(s)}),' '+(carName(s)===eng().name?'':eng().name));press($('slotA'),slot==='A');press($('slotB'),slot==='B');$('undo').disabled=!past.length;drawDiff();drawChanges();
+  $('car').replaceChildren(el('b',{textContent:carName(s)}),' '+(carName(s)===eng().name?'':eng().name));press($('slotA'),slot==='A');press($('slotB'),slot==='B');$('undo').disabled=!past.length;$('vanillaBox').hidden=!VANILLA||!packed(s.engine);$('vanilla').checked=looksLike(s,'vanilla');drawDiff();drawChanges();
   placeTags();$('volume').value=glob.volume;$('hold').value=glob.hold;$('recGears').value=glob.rec;press($('neutral'),glob.neutral);press($('drive'),glob.demo);$('unit').textContent=glob.mph?'mph':'km/h'}
 
 // ---- top bar
 const flip=()=>{slot=other();moving='';push({gas,brake:brk})};
 $('slotA').onclick=()=>slot==='A'||flip();$('slotB').onclick=()=>slot==='B'||flip();$('undo').onclick=undo;
-$('stock').onclick=()=>change(()=>{const s=cur(),car=[...PACK.cars.map(c=>[c,8]),...D.shitboxes.map(c=>[c,9]),...D.cars.map(c=>[c,8]),...D.beaters.map(c=>[c,7])].find(([c])=>c.name===s.title&&c.engine===s.engine),fresh=car?setup({...car[0],rounds:car[1]}):setup({engine:s.engine,body:s.body});slots[slot]={...fresh,wheels:s.wheels,auto:s.auto}});
+if(VANILLA)$('vanillaBox').title=VANILLA.say;
+$('vanilla').onchange=()=>{const like=$('vanilla').checked?'vanilla':'ours';change(()=>Object.assign(cur().sw,look(cur().engine,like)));say(like==='vanilla'?VANILLA.onSay:VANILLA.offSay)};
+$('stock').onclick=()=>change(()=>{const s=cur(),car=[...PACK.cars.map(c=>[c,8]),...D.shitboxes.map(c=>[c,9]),...D.cars.map(c=>[c,8]),...D.beaters.map(c=>[c,7])].find(([c])=>c.name===s.title&&c.engine===s.engine),fresh=car?setup({...car[0],rounds:car[1]}):setup({engine:s.engine,body:s.body,gear:carOf(s)?.gear});slots[slot]={...fresh,wheels:s.wheels,auto:s.auto}});
 $('car').onclick=()=>{drawMine();$('pick').showModal()};$('changesB').onclick=()=>{$('changes').showModal();drawChanges()};
 // A click outside a dialog closes it.
 for(const d of document.querySelectorAll('dialog')){let outside=false;const out=ev=>{const q=d.getBoundingClientRect();return ev.target===d&&(ev.clientX<q.left||ev.clientX>q.right||ev.clientY<q.top||ev.clientY>q.bottom)};d.onpointerdown=ev=>outside=out(ev);d.onclick=ev=>{if(outside&&out(ev))d.close()};d.querySelector('.close').onclick=()=>d.close()}

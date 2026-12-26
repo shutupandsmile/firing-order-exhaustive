@@ -40,7 +40,7 @@ struct Driver {
         if (sameCar) { v = o.v; gear = to = std::min(o.gear, std::max(1, static_cast<int>(car.ratio.size()))); gas = o.gas; rr = o.rr; act = o.act; at = o.at; stage = o.stage; since = o.since; clock = o.clock; spin = o.spin; }
     }
     void setGearing(const Gearing& g) {
-        shiftUp = g.up; shiftDown = g.down; if (own.ratio.empty()) return;
+        shiftUp = g.up; shiftDown = g.down; strong = g.pull; if (own.ratio.empty()) return;
         if (g.gears) car.ratio.assign(g.ratio, g.ratio + g.gears); else car.ratio.assign(own.ratio.begin(), own.ratio.end());
         car.fin = g.fin > 0 ? g.fin : own.fin; const int top = static_cast<int>(car.ratio.size()); gear = std::min(gear, top); to = std::min(to, top);
     }
@@ -73,7 +73,7 @@ struct Driver {
 
 private:
     Car own; int to = 1, act = 0, stage = 0; double idle = 0.1, red = 6000, shiftT = 0, shiftLen = 0.3, bite = 9, cutT = 0, onT = 0, lazy = 0, clock = 0, up = 1.2, down = 0.7; Rng r;
-    double at = 0, since = 0, crankT = 0, crankRpm = 215, beats = 4, turned = 0, flare = 0, assist = 1, shiftUp = .93, shiftDown = .33, wobbleUp = 0, lashT = 0, lastPull = 0;
+    double strong = 1, at = 0, since = 0, crankT = 0, crankRpm = 215, beats = 4, turned = 0, flare = 0, assist = 1, shiftUp = .93, shiftDown = .33, wobbleUp = 0, lashT = 0, lastPull = 0;
     double ax = 0, lastV = 0, runOn = 0, restT = 0, coughT = 0, nextTry = 0, stumble = 0, spinT = 0; int tries = 0;
     double revsAt(int g) const { return (v + spin) * car.ratio[g - 1] * car.fin / car.radius * 60 / (2 * PI) / red; }
     double speedAt(int g, double revs) const { return revs * red * 2 * PI / 60 * car.radius / car.fin / car.ratio[g - 1]; }
@@ -160,8 +160,8 @@ private:
             if (cut) tq = -0.35 * car.torque; else if (!hard) tq *= smooth01((1.0 - rr) / 0.055);
             if (MK.starve > 0) tq *= 1 - 0.8 * clampd(MK.starve * e.thirst, 0, 1);
             tq *= box.power * box.gasMul * (1 + 0.8 * box.tug);
-            // What the tyres cannot hold spins them: on snow, in mud, and in the air.
-            const double k = car.ratio[gear - 1], want = gas * tq * k * car.fin / car.radius * 0.86, held = car.mass * 9.81 * 0.85 * std::min(1.0, 1.15 * road.grip()) * (road.on() ? clampd(road.load[0], 0, 1.4) : 1), heavy = 120 + 60 * k * k;
+            // What the tyres cannot hold spins them: on snow, in mud, and in the air. Pull above 1 only goes as far as they hold.
+            const double k = car.ratio[gear - 1], force = gas * tq * k * car.fin / car.radius * 0.86, held = car.mass * 9.81 * 0.85 * std::min(1.0, 1.15 * road.grip()) * (road.on() ? clampd(road.load[0], 0, 1.4) : 1), heavy = 120 + 60 * k * k, want = strong == 1 || force <= 0 ? force : std::max(std::min(force * strong, .98 * held), force * std::min(1.0, strong));
             const double F = spin > 0.02 ? std::min(held, want + heavy * spin / dt) : std::min(want, held);
             spin = clampd(spin + dt * (want - F) / heavy - (spin > 0.02 && gas < 0.05 ? dt * (4 + 14 * rr) : 0), 0, 60); spinT = spin > 1.5 ? spinT + dt : 0;
             const double hold = road.on() ? clampd(road.load[0], 0, 1) : 1, slow = hold * (1 - gas) * rr * 1300 * assist * k * car.mass / 1700;
