@@ -4,7 +4,9 @@ A fork of [Firing Order](https://github.com/Meenic/firing-order) by Meenic with 
 
 ![The playground: a car on a rocky trail, with the settings for its wheels and body](media/playground.png)
 
-**Try it:** download the page from the [latest release](https://github.com/shutupandsmile/firing-order-exhaustive/releases/latest) and open it in Edge, Chrome or Firefox. Nothing to install.
+**[Play it in your browser](https://shutupandsmile.github.io/firing-order-exhaustive/)** (Edge, Chrome or Firefox, nothing to install)
+
+To play offline, download the page from the [latest release](https://github.com/shutupandsmile/firing-order-exhaustive/releases/latest) and open it.
 
 - Turbo flutter, blow-offs, crackle, superchargers and gearboxes you can tune, on any engine
 - Loose engine mounts, bad wiring, cold starts, rattling junk and other ways to ruin a car
