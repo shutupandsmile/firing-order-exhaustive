@@ -1,0 +1,963 @@
+{
+ "rounds": [
+  {
+   "n": 1,
+   "title": "Pops and low end",
+   "sw": [
+    [
+     "pops",
+     "New pops",
+     "Pops made from burning fuel in the exhaust, instead of one repeated sound"
+    ],
+    [
+     "growl",
+     "Big-block growl",
+     "Extra weight around 100 to 200 Hz",
+     "big"
+    ],
+    [
+     "flutter1",
+     "Flutter, first try",
+     "Air chopped as the turbo stalls",
+     "flutter"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Less perfect",
+   "sw": [
+    [
+     "uneven",
+     "Uneven firing",
+     "Every bang is a little stronger, weaker, earlier or later"
+    ],
+    [
+     "wobble",
+     "Wobbly revs",
+     "The crank and exhaust gas never run perfectly steady"
+    ],
+    [
+     "throat",
+     "Exhaust opens with gas",
+     "Muffled at idle, bright under load"
+    ],
+    [
+     "rasp",
+     "Exhaust rasp",
+     "Rushing air noise in the exhaust"
+    ],
+    [
+     "loud",
+     "Bigger loud and quiet",
+     "Idle stays quieter, full gas hits harder"
+    ],
+    [
+     "blower",
+     "New supercharger whine",
+     "Two rotors and a belt, instead of one tone",
+     "roots"
+    ],
+    [
+     "flutter2",
+     "Flutter, second try",
+     "Longer after a harder pull, each one different",
+     "flutter"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Clean-up",
+   "sw": [
+    [
+     "clean",
+     "Growl without distortion",
+     "Removes the overloaded-microphone edge",
+     "big"
+    ],
+    [
+     "calm",
+     "Steady at high revs",
+     "The unevenness fades as revs climb"
+    ],
+    [
+     "thin",
+     "Thinner hiss",
+     "Takes the wide static out of the rasp"
+    ],
+    [
+     "lift",
+     "Livelier lift-off",
+     "A last burble and pops right after you let go"
+    ],
+    [
+     "blowlift",
+     "Supercharger never goes silent",
+     "Stays audible between shifts",
+     "roots"
+    ],
+    [
+     "kick",
+     "Turbo kicks in later",
+     "Little boost at low revs, then it arrives",
+     "turbo"
+    ],
+    [
+     "rush",
+     "Turbo air rush",
+     "Air noise that follows the turbo",
+     "turbo"
+    ],
+    [
+     "blowoff3",
+     "Blow-off that breathes out",
+     "A falling whoosh instead of a short hiss",
+     "blowoff"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Gearbox",
+   "sw": [
+    [
+     "shifter4",
+     "Gearbox clunks, first try",
+     "Paddle, lever and automatic each sound different",
+     "gears"
+    ],
+    [
+     "gearwhine",
+     "Gear whine",
+     "A whine that changes with every gear",
+     "gears"
+    ],
+    [
+     "flutter4",
+     "Flutter, third try",
+     "Real stall of the turbo's air column",
+     "flutter"
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Softer flutter, better shifts",
+   "sw": [
+    [
+     "shifter5",
+     "Gearbox clunks, second try",
+     "Clutch, lever and gear parts heard separately",
+     "gears"
+    ],
+    [
+     "fill",
+     "Sound between shifts",
+     "The engine keeps burbling while you change gear",
+     "gears"
+    ],
+    [
+     "less",
+     "Much less hiss",
+     "Turns all hiss far down"
+    ],
+    [
+     "flutter5",
+     "Flutter, fourth try",
+     "Metallic rattle removed",
+     "flutter"
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Living hiss",
+   "sw": [
+    [
+     "pulse",
+     "Hiss that pulses",
+     "Hiss comes in bursts with every bang, not as static"
+    ],
+    [
+     "mech",
+     "Mechanical noise",
+     "Valves and engine parts heard from the exhaust"
+    ],
+    [
+     "softblow",
+     "Supercharger tugs",
+     "Its whine breathes with each cylinder",
+     "roots"
+    ],
+    [
+     "tone",
+     "Turbo whistle",
+     "A thin whistle that climbs with boost",
+     "turbo"
+    ],
+    [
+     "turb",
+     "Turbo muffles the exhaust",
+     "Takes the bright edge off turbo cars",
+     "turbo"
+    ],
+    [
+     "flutter6",
+     "Flutter, latest",
+     "Softer stu-tu-tu with a falling pitch",
+     "flutter"
+    ],
+    [
+     "blowoff6",
+     "Blow-off, latest",
+     "Longer after big boost, cut short by new gas",
+     "blowoff"
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Beater (still needs work)",
+   "sw": [
+    [
+     "dust",
+     "Dusty and muffled",
+     "Rolls the top off, closer to how the game sounds"
+    ],
+    [
+     "leak",
+     "Leaky exhaust",
+     "Blowing gasket: a puff with every bang"
+    ],
+    [
+     "rattle",
+     "Loose panels",
+     "Tinny rattles that come and go with revs"
+    ],
+    [
+     "tick",
+     "Tired valve train",
+     "Ticking, with one valve worse than the rest"
+    ],
+    [
+     "miss",
+     "Misfires",
+     "A cylinder skips now and then"
+    ],
+    [
+     "beat",
+     "Tired cylinders",
+     "One or two are weaker, so it lopes"
+    ],
+    [
+     "belt",
+     "Squealing belt",
+     "Chirps when you stab the gas at low revs"
+    ],
+    [
+     "gamepop",
+     "Piston thumps",
+     "A dull thump for every cylinder"
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Ideas from other people's versions",
+   "sw": [
+    [
+     "pops8",
+     "Pops in little groups",
+     "A few loose crackles a second, each a different size, none at low revs"
+    ],
+    [
+     "whistle8",
+     "Turbo you can hear spin",
+     "The whistle follows the wheel's real speed and turns to a buzz at big boost",
+     "turbo"
+    ],
+    [
+     "blower8",
+     "Supercharger with a bypass",
+     "Rotor whine that follows boost and opens a valve when you lift",
+     "roots"
+    ],
+    [
+     "flutter8",
+     "Flutter like torn air",
+     "Slows down and fades like a real wheel stalling",
+     "flutter"
+    ],
+    [
+     "blowoff8",
+     "Blow-off with a hard start",
+     "Sharp rip, then a long breath; new gas cuts it short",
+     "blowoff"
+    ],
+    [
+     "drone8",
+     "Less drone at half revs",
+     "A side chamber in the muffler takes out the note that booms while cruising"
+    ],
+    [
+     "lash8",
+     "Driveline clunk",
+     "The slack between engine and wheels knocks when you get on or off the gas",
+     "gears"
+    ],
+    [
+     "diesel8",
+     "Real diesel knock",
+     "Hard clatter at idle that softens with load",
+     "diesel"
+    ],
+    [
+     "starve8",
+     "Fuel starvation",
+     "The pump sucks air now and then, so it stutters and catches again",
+     "",
+     0
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Shitbox",
+   "sw": [
+    [
+     "mounts",
+     "Loose engine mounts",
+     "The engine jumps with the road, thumps the frame and tugs its own throttle cable"
+    ],
+    [
+     "floor",
+     "Exhaust knocks the floor",
+     "The pipe swings on worn hangers and clangs against the car"
+    ],
+    [
+     "slosh",
+     "Nearly empty tank",
+     "Hard gas, braking and hills slosh the fuel away and it stutters"
+    ],
+    [
+     "wires",
+     "Bad wiring",
+     "A hard knock cuts the spark, then it comes back with a bang",
+     "petrol"
+    ],
+    [
+     "junk",
+     "Loose junk",
+     "Things in the car rattle, but only after a bump. Replaces the panels from round 7",
+     "road"
+    ],
+    [
+     "thump",
+     "Suspension thumps",
+     "Bump stops and tyres hitting holes",
+     "road"
+    ],
+    [
+     "badstart",
+     "Bad starts",
+     "Cranks too long, coughs, dies, tries again, and runs on after you switch it off"
+    ],
+    [
+     "cold",
+     "Cold and grumpy",
+     "Fast wandering idle and stumbles until it has warmed up"
+    ],
+    [
+     "wet",
+     "Wet belt, dirty filter",
+     "Squeals in rain, chokes in snow and dust",
+     "weather"
+    ],
+    [
+     "tyres",
+     "Road noise",
+     "Tyres, stones and splashes, matched to the ground",
+     "road"
+    ],
+    [
+     "hurt",
+     "Damage",
+     "A low-health car: weak cylinders, leaks and misfires, and all of the above gets worse",
+     "",
+     0
+    ]
+   ]
+  }
+ ],
+ "covers": [
+  [
+   "flutter8",
+   "flutter6",
+   "flutter5",
+   "flutter4",
+   "flutter2",
+   "flutter1"
+  ],
+  [
+   "blowoff8",
+   "blowoff6",
+   "blowoff3"
+  ],
+  [
+   "shifter5",
+   "shifter4"
+  ],
+  [
+   "pulse",
+   "less"
+  ],
+  [
+   "pops8",
+   "pops"
+  ],
+  [
+   "whistle8",
+   "tone"
+  ],
+  [
+   "whistle8",
+   "rush"
+  ],
+  [
+   "blower8",
+   "blower"
+  ],
+  [
+   "blower8",
+   "blowlift"
+  ],
+  [
+   "junk",
+   "rattle"
+  ]
+ ],
+ "sliders": [
+  [
+   "Engine",
+   [
+    [
+     "pops",
+     "Pops"
+    ],
+    [
+     "growl",
+     "Growl"
+    ],
+    [
+     "uneven",
+     "Unevenness"
+    ],
+    [
+     "rasp",
+     "Rasp"
+    ],
+    [
+     "hiss",
+     "Hiss"
+    ],
+    [
+     "mech",
+     "Mechanical noise"
+    ],
+    [
+     "whine",
+     "Supercharger"
+    ],
+    [
+     "drone",
+     "Less drone"
+    ],
+    [
+     "knock",
+     "Diesel knock"
+    ],
+    [
+     "starve",
+     "Fuel starvation",
+     0.5,
+     1
+    ],
+    [
+     "dist",
+     "Distance",
+     0,
+     1
+    ]
+   ]
+  ],
+  [
+   "Turbo",
+   [
+    [
+     "kick",
+     "Kick-in revs"
+    ],
+    [
+     "spool",
+     "Spool time"
+    ],
+    [
+     "tone",
+     "Whistle"
+    ],
+    [
+     "flut",
+     "Flutter volume"
+    ],
+    [
+     "rate",
+     "Flutter speed"
+    ],
+    [
+     "len",
+     "Flutter length"
+    ],
+    [
+     "pitch",
+     "Flutter pitch"
+    ],
+    [
+     "breath",
+     "Blow-off volume"
+    ],
+    [
+     "blen",
+     "Blow-off length"
+    ],
+    [
+     "bpitch",
+     "Blow-off pitch"
+    ]
+   ]
+  ],
+  [
+   "Shitbox",
+   [
+    [
+     "mounts",
+     "Loose mounts",
+     1,
+     2.5,
+     "mounts"
+    ],
+    [
+     "floor",
+     "Exhaust knocks",
+     1,
+     2.5,
+     "floor"
+    ],
+    [
+     "slosh",
+     "Empty tank",
+     1,
+     2,
+     "slosh"
+    ],
+    [
+     "wires",
+     "Bad wiring",
+     1,
+     2.5,
+     "wires"
+    ],
+    [
+     "junk",
+     "Loose junk",
+     1,
+     2.5,
+     "junk"
+    ],
+    [
+     "thump",
+     "Suspension",
+     1,
+     2.5,
+     "thump"
+    ],
+    [
+     "badstart",
+     "Bad starts",
+     1,
+     2,
+     "badstart"
+    ],
+    [
+     "cold",
+     "Cold engine",
+     1,
+     2,
+     "cold"
+    ],
+    [
+     "wet",
+     "Belt and filter",
+     1,
+     2,
+     "wet"
+    ],
+    [
+     "tyres",
+     "Road noise",
+     0.7,
+     2.5,
+     "tyres"
+    ],
+    [
+     "hurt",
+     "Damage",
+     0.5,
+     1,
+     "hurt"
+    ]
+   ]
+  ],
+  [
+   "Gearbox",
+   [
+    [
+     "box",
+     "Clunks"
+    ],
+    [
+     "lash",
+     "Driveline clunk"
+    ],
+    [
+     "gw",
+     "Gear whine"
+    ],
+    [
+     "fill",
+     "Sound in shifts",
+     1,
+     2
+    ]
+   ]
+  ],
+  [
+   "Beater, round 7",
+   [
+    [
+     "wear",
+     "All wear"
+    ],
+    [
+     "rattle",
+     "Rattle, tick, belt"
+    ],
+    [
+     "miss",
+     "Misfires"
+    ],
+    [
+     "dust",
+     "Dust",
+     0.7,
+     1
+    ],
+    [
+     "gamepop",
+     "Piston thumps"
+    ]
+   ]
+  ]
+ ],
+ "cars": [
+  {
+   "name": "Classic V8",
+   "engine": "0",
+   "style": 1,
+   "off": [
+    "growl",
+    "loud",
+    "clean"
+   ],
+   "am": {
+    "uneven": 0.4,
+    "rasp": 0.46
+   },
+   "body": "pickup",
+   "say": "Old and lazy"
+  },
+  {
+   "name": "Aggressive V8",
+   "engine": "agg",
+   "style": 1,
+   "am": {
+    "growl": 1.5
+   },
+   "body": "muscle",
+   "say": "More growl, more bang"
+  },
+  {
+   "name": "440 big-block",
+   "engine": "21",
+   "style": 1,
+   "body": "muscle",
+   "say": "7.2 litres, no manners"
+  },
+  {
+   "name": "Supercharged HEMI",
+   "engine": "22",
+   "style": 0,
+   "body": "muscle",
+   "say": "Whine first, questions later"
+  },
+  {
+   "name": "Turbo six, blow-off",
+   "engine": "7",
+   "style": 0,
+   "valve": 1,
+   "body": "coupe",
+   "say": "Breathes out between gears"
+  },
+  {
+   "name": "Turbo six, flutter",
+   "engine": "7",
+   "style": 1,
+   "valve": 2,
+   "body": "coupe",
+   "say": "The flutter one"
+  },
+  {
+   "name": "Turbo six, big turbo",
+   "engine": "7",
+   "style": 1,
+   "valve": 2,
+   "am": {
+    "pitch": 0.75,
+    "rate": 0.75,
+    "len": 1.5
+   },
+   "body": "coupe",
+   "say": "Slow, deep flutter"
+  },
+  {
+   "name": "Rally five",
+   "engine": "8",
+   "style": 1,
+   "valve": 2,
+   "body": "coupe",
+   "say": "Five cylinders and a flutter"
+  },
+  {
+   "name": "Boxer turbo",
+   "engine": "10",
+   "style": 1,
+   "body": "coupe",
+   "say": "Off-beat, with a turbo"
+  },
+  {
+   "name": "V10",
+   "engine": "3",
+   "style": 0,
+   "off": [
+    "fill"
+   ],
+   "body": "coupe",
+   "say": "Loud, high and clean"
+  }
+ ],
+ "beaters": [
+  {
+   "name": "Dusty four-cylinder",
+   "engine": "9",
+   "style": 1,
+   "off": [
+    "belt",
+    "gamepop"
+   ],
+   "am": {
+    "wear": 0.8,
+    "dust": 0.75
+   },
+   "body": "hatch",
+   "say": "Dull and dirty"
+  },
+  {
+   "name": "Old farm V8",
+   "engine": "0",
+   "style": 1,
+   "off": [
+    "belt",
+    "gamepop",
+    "rattle"
+   ],
+   "am": {
+    "wear": 0.9,
+    "dust": 0.6,
+    "miss": 0.6
+   },
+   "body": "pickup",
+   "say": "Misses a beat now and then"
+  },
+  {
+   "name": "Loose turbo",
+   "engine": "8",
+   "style": 1,
+   "valve": 2,
+   "off": [
+    "belt",
+    "gamepop"
+   ],
+   "am": {
+    "wear": 0.7,
+    "dust": 0.55
+   },
+   "body": "coupe",
+   "say": "Rattles along"
+  },
+  {
+   "name": "Rusty diesel",
+   "engine": "19",
+   "style": 1,
+   "off": [
+    "gamepop"
+   ],
+   "am": {
+    "dust": 0.7
+   },
+   "body": "van",
+   "say": "Leaky and slow"
+  },
+  {
+   "name": "Half vanilla",
+   "engine": "9",
+   "style": 1,
+   "off": [
+    "belt",
+    "rattle"
+   ],
+   "am": {
+    "wear": 0.7,
+    "dust": 0.85,
+    "gamepop": 1.2
+   },
+   "body": "hatch",
+   "say": "Halfway to the game"
+  },
+  {
+   "name": "Barely alive",
+   "engine": "9",
+   "style": 1,
+   "off": [
+    "gamepop"
+   ],
+   "am": {
+    "wear": 1.7,
+    "dust": 0.7,
+    "miss": 2
+   },
+   "body": "hatch",
+   "say": "Skips every other bang"
+  }
+ ],
+ "shitboxes": [
+  {
+   "name": "Farm truck on gravel",
+   "engine": "0",
+   "style": 1,
+   "am": {
+    "mounts": 1.2,
+    "junk": 1.2
+   },
+   "road": {
+    "kind": 3,
+    "weather": 0
+   },
+   "body": "pickup",
+   "say": "Old V8, loose everything"
+  },
+  {
+   "name": "Snowed-in hatchback",
+   "engine": "9",
+   "style": 1,
+   "am": {
+    "cold": 1.5,
+    "badstart": 1.4,
+    "wet": 1.3
+   },
+   "road": {
+    "kind": 3,
+    "weather": 3
+   },
+   "body": "hatch",
+   "say": "Half frozen, hates mornings"
+  },
+  {
+   "name": "Dune runner",
+   "engine": "8",
+   "style": 1,
+   "valve": 2,
+   "am": {
+    "slosh": 1.3,
+    "mounts": 1.3
+   },
+   "road": {
+    "kind": 5,
+    "weather": 4
+   },
+   "body": "coupe",
+   "say": "Nearly out of fuel"
+  },
+  {
+   "name": "Swamp diesel",
+   "engine": "19",
+   "style": 1,
+   "am": {
+    "floor": 1.4,
+    "wet": 1.4
+   },
+   "road": {
+    "kind": 6,
+    "weather": 2
+   },
+   "body": "van",
+   "say": "Clatters and squeals in mud"
+  },
+  {
+   "name": "Jumping big-block",
+   "engine": "21",
+   "style": 1,
+   "am": {
+    "thump": 1.3,
+    "wires": 1.2
+   },
+   "road": {
+    "kind": 7,
+    "weather": 0
+   },
+   "body": "muscle",
+   "say": "Built to land badly"
+  },
+  {
+   "name": "One bump from scrap",
+   "engine": "9",
+   "style": 1,
+   "on": [
+    "hurt",
+    "starve8"
+   ],
+   "am": {
+    "hurt": 1,
+    "mounts": 1.8,
+    "floor": 1.6,
+    "wires": 1.7,
+    "junk": 1.6
+   },
+   "road": {
+    "kind": 6,
+    "weather": 0
+   },
+   "body": "hatch",
+   "say": "Everything is broken"
+  }
+ ]
+}
