@@ -54,6 +54,7 @@ static std::string engineList() {
         j += b; for (size_t g = 0; g < c.ratio.size(); ++g) { std::snprintf(b, sizeof b, "%s%.4f", g ? "," : "", c.ratio[g]); j += b; } j += "]}";
     };
     int i = 0; for (const auto& s : stockEngines()) { add(std::to_string(i), s.name, "sim", "", s); if (!i++) add("agg", "Muscle V8 (aggressive)", "sim", "", s); }
+    for (const auto& f : smallEngines()) add(f.id, f.spec.name, "small", "", f.spec);
     for (const auto& f : packEngines()) add(f.id, f.spec.name, "pack", f.note, f.spec);
     return j + "]";
 }

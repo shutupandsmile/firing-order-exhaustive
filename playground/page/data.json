@@ -388,6 +388,22 @@
      0
     ]
    ]
+  },
+  {
+   "n": 10,
+   "title": "Like a game",
+   "sw": [
+    [
+     "revwhine",
+     "Rev whine",
+     "A gearbox whine that follows the revs instead of the gears, as many games do it"
+    ],
+    [
+     "hum",
+     "Engine whir",
+     "A steady whir under the engine that hardly changes with the revs"
+    ]
+   ]
   }
  ],
  "covers": [
@@ -482,6 +498,10 @@
      "Fuel starvation",
      0.5,
      1
+    ],
+    [
+     "hum",
+     "Engine whir"
     ],
     [
      "dist",
@@ -638,6 +658,10 @@
      "Sound in shifts",
      1,
      2
+    ],
+    [
+     "rw",
+     "Rev whine"
     ]
    ]
   ],
@@ -958,6 +982,111 @@
    },
    "body": "hatch",
    "say": "Everything is broken"
+  },
+  {
+   "name": "Rusty old bug",
+   "engine": "aircooled",
+   "style": 1,
+   "am": {
+    "mounts": 1.2,
+    "wires": 1.2
+   },
+   "road": {
+    "kind": 3,
+    "weather": 0
+   },
+   "body": "hatch",
+   "say": "Putters, clatters, never dies"
+  },
+  {
+   "name": "Fart can special",
+   "engine": "fartcan",
+   "style": 1,
+   "am": {
+    "mech": 1.2,
+    "junk": 1.3
+   },
+   "road": {
+    "kind": 1,
+    "weather": 0
+   },
+   "body": "hatch",
+   "say": "Loud, slow and very proud"
+  },
+  {
+   "name": "Barn find",
+   "engine": "flathead",
+   "style": 1,
+   "am": {
+    "junk": 1.4,
+    "badstart": 1.3
+   },
+   "road": {
+    "kind": 3,
+    "weather": 0
+   },
+   "body": "pickup",
+   "say": "Twenty horsepower, two gears"
+  },
+  {
+   "name": "Tractor swap",
+   "engine": "tractor",
+   "style": 1,
+   "am": {
+    "mounts": 1.5,
+    "floor": 1.3
+   },
+   "road": {
+    "kind": 3,
+    "weather": 2
+   },
+   "body": "pickup",
+   "say": "Pop-pop, then a long think"
+  },
+  {
+   "name": "Smoky two-stroke",
+   "engine": "smoker",
+   "style": 1,
+   "am": {
+    "floor": 1.3,
+    "cold": 1.3
+   },
+   "road": {
+    "kind": 2,
+    "weather": 1
+   },
+   "body": "hatch",
+   "say": "Ring-ding-ding and blue smoke"
+  },
+  {
+   "name": "Two-cylinder tin can",
+   "engine": "flattwin",
+   "style": 1,
+   "am": {
+    "mounts": 1.7,
+    "junk": 1.3
+   },
+   "road": {
+    "kind": 2,
+    "weather": 0
+   },
+   "body": "van",
+   "say": "Shakes itself apart at idle"
+  },
+  {
+   "name": "Motorbike swap",
+   "engine": "oldbike",
+   "style": 1,
+   "am": {
+    "junk": 1.2,
+    "wires": 1.3
+   },
+   "road": {
+    "kind": 3,
+    "weather": 0
+   },
+   "body": "hatch",
+   "say": "Wrong engine, wrong car"
   }
  ]
 }

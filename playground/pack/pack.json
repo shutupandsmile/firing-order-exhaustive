@@ -1,229 +1,258 @@
 {
  "title": "EXHAUSTive edition",
+ "motors": {
+    "fumes:Inline4": ["line", "#b8321f", "filter"],
+    "fumes:Inline3": ["line", "#8a5a42", "filter"],
+    "fumes:Boxer4": ["flat", "#3f6f8f", "box"],
+    "fumes:Crossplane4": ["line", "#2f2b28", "stacks"],
+    "fumes:Inline5": ["line", "#8d959a", "box"],
+    "fumes:V6": ["v", "#4a5a66", "box"],
+    "fumes:V8Classic": ["v", "#c8502c", "filter"],
+    "fumes:V8Sport": ["v", "#b02418", "stacks"],
+    "fumes:Diesel3": ["line", "#55813f", "box"],
+    "fumes:Diesel4": ["line", "#8b9092", "box"],
+    "fumes:Diesel60": ["v", "#c9a23a", "box"]
+  },
+  "vanilla": {
+  "say": "On: only the sounds the game itself has. Off: also shift clunks, exhaust pops, gear whine and the other additions.",
+  "onSay": "Vanilla: only the sounds the game itself has.",
+  "offSay": "Vanilla is off: clunks, pops and the other additions are back.",
+  "on": [
+   "revwhine",
+   "hum"
+  ],
+  "off": [
+   "shifter4",
+   "shifter5",
+   "gearwhine",
+   "fill",
+   "lash8",
+   "pops8",
+   "lift",
+   "mech",
+   "loud",
+   "rasp",
+   "thin",
+   "pulse",
+   "drone8",
+   "growl",
+   "clean",
+   "diesel8"
+  ],
+  "engines": {
+   "fumes:Crossplane4": [
+    "miss"
+   ],
+   "fumes:Inline5": [
+    "miss"
+   ],
+   "fumes:V6": [
+    "miss"
+   ],
+   "fumes:V8Classic": [
+    "miss"
+   ],
+   "fumes:V8Sport": [
+    "miss"
+   ]
+  }
+ },
  "cars": [
   {
    "name": "Sabbath",
    "body": "sabbath",
    "engine": "fumes:Inline4",
    "say": "Inline-four",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [5.287, 2.937, 2.033, 1.555, 1.259, 1.057],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.4,
+    "pull": 5.0
+   }
   },
   {
    "name": "Caro",
    "body": "caro",
    "engine": "fumes:Inline3",
    "say": "Inline-three",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [6.482, 2.778, 1.768, 1.296],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.309,
+    "pull": 4.5
+   }
   },
   {
    "name": "Cub",
    "body": "cub",
    "engine": "fumes:Inline3",
    "say": "Inline-three",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [6.257, 3.129, 2.086, 1.564, 1.251],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.36,
+    "pull": 5.4
+   }
   },
   {
    "name": "Flakwagon",
    "body": "flakwagon",
    "engine": "fumes:Inline3",
    "say": "Inline-three",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [6.077, 3.376, 2.337, 1.787, 1.447, 1.215],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.4,
+    "pull": 3.7
+   }
   },
   {
    "name": "Warthog",
    "body": "warthog",
    "engine": "fumes:Inline3",
    "say": "Inline-three",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [5.467, 2.734, 1.822, 1.367, 1.093],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.36,
+    "pull": 4.4
+   }
   },
   {
    "name": "Cricket",
    "body": "cricket",
    "engine": "fumes:Boxer4",
    "say": "Boxer-four",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [6.853, 3.807, 2.636, 2.016, 1.632, 1.371],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.4,
+    "pull": 6.6
+   }
   },
   {
    "name": "Griffin",
    "body": "griffin",
    "engine": "fumes:Crossplane4",
    "say": "Crossplane four",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [6.642, 3.69, 2.554, 1.953, 1.581, 1.328],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.4,
+    "pull": 6.5
+   }
   },
   {
    "name": "Beta",
    "body": "beta",
    "engine": "fumes:V6",
    "say": "V6",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [6.918, 3.459, 2.306, 1.73, 1.384],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.36,
+    "pull": 5.4
+   }
   },
   {
    "name": "Tartarus",
    "body": "tartarus",
    "engine": "fumes:V8Classic",
    "say": "Classic V8",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [4.556, 2.531, 1.752, 1.34, 1.085, 0.911],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.4,
+    "pull": 4.6
+   }
   },
   {
    "name": "Warhorse",
    "body": "warhorse",
    "engine": "fumes:V8Classic",
    "say": "Classic V8",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [4.151, 2.306, 1.597, 1.221, 0.988, 0.83],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.4,
+    "pull": 4.6
+   }
   },
   {
    "name": "Polon",
    "body": "polon",
    "engine": "fumes:V8Sport",
    "say": "Sport V8",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [8.201, 4.556, 3.154, 2.412, 1.953, 1.64],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.4,
+    "pull": 5.0
+   }
   },
   {
    "name": "Jook",
    "body": "jook",
    "engine": "fumes:Diesel3",
    "say": "Diesel three",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [2.701, 1.157, 0.737, 0.54],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.309,
+    "pull": 6.9
+   }
   },
   {
    "name": "Unitrack",
    "body": "unitrack",
    "engine": "fumes:Diesel4",
    "say": "Diesel four",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [2.701, 1.157, 0.737, 0.54],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.309,
+    "pull": 6.9
+   }
   },
   {
    "name": "Lavetan",
    "body": "lavetan",
    "engine": "fumes:Diesel60",
    "say": "Diesel V6",
-   "off": [
-    "less",
-    "tone",
-    "pops",
-    "throat"
-   ],
-   "on": [
-    "gamepop"
-   ],
-   "style": 1
+   "style": 1,
+   "gear": {
+    "ratios": [4.67, 2.972, 2.179, 1.721, 1.421, 1.211, 1.055, 0.934],
+    "fin": 3.7,
+    "up": 0.9,
+    "down": 0.458,
+    "pull": 4.6
+   }
   }
  ],
  "carsTitle": "FUMES cars",
@@ -231,7 +260,7 @@
  "enginesTitle": "Remade FUMES engines",
  "gravity": 19.62,
  "about": [
-  "The FUMES engines here are rebuilt from how the game sets up its own: number of cylinders, firing order, revs and how strong each cylinder is. The sound itself is calculated live, and the cars are drawn by hand after the ones in the game. No recordings, models, pictures or code from FUMES are included.",
+  "The FUMES engines here are rebuilt from how the game sets up its own: number of cylinders, firing order, revs and how strong each cylinder is. The sound itself is calculated live, and the cars are simplified drawings of a few dozen points each, measured after the ones in the game. No recordings, models, pictures or code from FUMES are included.",
   "This is a fan-made toy. It is not made or endorsed by the developers of FUMES. FUMES and its cars belong to its developers."
  ]
 }

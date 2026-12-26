@@ -2,10 +2,10 @@
 import base64, gzip, json, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 def read(name): return open(os.path.join(here, name), encoding='utf-8').read()
-NO_PACK = {'title': '', 'cars': [], 'carsTitle': '', 'carsNote': '', 'enginesTitle': '', 'gravity': 9.81, 'about': []}
+NO_PACK = {'title': '', 'cars': [], 'carsTitle': '', 'carsNote': '', 'enginesTitle': '', 'gravity': 9.81, 'about': [], 'vanilla': None, 'motors': {}}
 packed = os.path.exists(os.path.join(here, 'pack', 'pack.json'))
 pack = {**NO_PACK, **json.loads(read('pack/pack.json'))} if packed else NO_PACK
-scripts = ['page/core.js', 'page/engine-worker.js', 'page/queue-worklet.js', 'page/sound.js', 'page/cars.js', *(['pack/bodies.js'] if packed else []), 'page/gears.js', 'page/panels.js', 'page/scene.js', 'page/yours.js', 'page/main.js']
+scripts = ['page/core.js', 'page/engine-worker.js', 'page/queue-worklet.js', 'page/sound.js', 'page/cars.js', *(['pack/bodies.js'] if packed else []), 'page/gears.js', 'page/panels.js', 'page/motors.js', 'page/parts.js', 'page/ground.js', 'page/scene.js', 'page/yours.js', 'page/main.js']
 title = 'Firing Order playground' + (': ' + pack['title'] if pack['title'] else '')
 wasm = base64.b64encode(gzip.compress(open(os.path.join(here, 'engine.wasm'), 'rb').read(), 9, mtime=0)).decode()
 data = json.dumps({**json.loads(read('page/data.json')), 'pack': pack}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')

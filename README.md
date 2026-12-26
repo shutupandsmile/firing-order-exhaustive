@@ -2,7 +2,7 @@
 
 A fork of [Firing Order](https://github.com/Meenic/firing-order) by Meenic with a playground that runs in your browser. Pick a car, click on its parts, and make it sound better, or much worse.
 
-![The playground: a car on a rocky trail, with the settings for its wheels and body](media/playground.png)
+![The playground: a rally car on a rocky trail, with the settings for its engine](media/playground.png)
 
 **[Play it in your browser](https://shutupandsmile.github.io/firing-order-exhaustive/)** (Edge, Chrome or Firefox, nothing to install)
 
@@ -11,7 +11,8 @@ To play offline, download the page from the [latest release](https://github.com/
 - Turbo flutter, blow-offs, crackle, superchargers and gearboxes you can tune, on any engine
 - Loose engine mounts, bad wiring, cold starts, rattling junk and other ways to ruin a car
 - Roads, weather, bumps and jumps that shake all of it
-- 11 engines and 14 cars remade from FUMES
+- Small, rough engines from other forks: an air-cooled flat-four, a two-popper tractor, a smoky two-stroke and [four more](playground/README.md#credits)
+- 11 engines and 14 cars remade from FUMES, with their own gears and a Vanilla switch for the sounds the game has
 
 How it works and how to build it: [playground/README.md](playground/README.md).
 
