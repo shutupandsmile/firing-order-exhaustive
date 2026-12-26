@@ -4,7 +4,7 @@ A fork of [Firing Order](https://github.com/Meenic/firing-order) by Meenic with 
 
 ![The playground: a car on a rocky trail, with the settings for its wheels and body](media/playground.png)
 
-**Try it:** download [`playground/index.html`](playground/index.html) ("Download raw file") and open it in Edge, Chrome or Firefox. Nothing to install.
+**Try it:** download the page from the [latest release](https://github.com/shutupandsmile/firing-order-exhaustive/releases/latest) and open it in Edge, Chrome or Firefox. Nothing to install.
 
 - Turbo flutter, blow-offs, crackle, superchargers and gearboxes you can tune, on any engine
 - Loose engine mounts, bad wiring, cold starts, rattling junk and other ways to ruin a car
@@ -17,9 +17,10 @@ How it works and how to build it: [playground/README.md](playground/README.md).
 
 This is a fan-made toy, not made or endorsed by the developers of FUMES. FUMES and its cars belong to its developers.
 
-The original program is unchanged, and its readme follows.
+The original program is unchanged. Its own readme is in here:
 
----
+<details>
+<summary><b>Firing Order, the original readme</b></summary>
 
 # Firing Order
 
@@ -148,3 +149,5 @@ Claude Opus 5.6 wrote and tested the original code from my prompts and feedback.
 ## Licence
 
 [MIT](LICENSE)
+
+</details>
