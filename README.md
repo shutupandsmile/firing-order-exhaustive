@@ -11,7 +11,7 @@ To play offline, download the page from the [latest release](https://github.com/
 - Turbo flutter, blow-offs, crackle, superchargers and gearboxes you can tune, on any engine
 - Loose engine mounts, bad wiring, cold starts, rattling junk and other ways to ruin a car
 - Roads, weather, bumps and jumps that shake all of it
-- Small, rough engines from other forks: an air-cooled flat-four, a two-popper tractor, a smoky two-stroke and [four more](playground/README.md#credits)
+- Small, rough engines by other people: an air-cooled flat-four, a two-popper tractor, a smoky two-stroke and [six more](playground/README.md#credits)
 - 11 engines and 14 cars remade from FUMES, with their own gears and a Vanilla switch for the sounds the game has
 
 How it works and how to build it: [playground/README.md](playground/README.md).
