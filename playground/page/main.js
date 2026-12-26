@@ -3,7 +3,7 @@ let sayT,state=2,act=0,gas=0,brk=0,startedOnce=false;
 function say(t,bad){clearTimeout(sayT);$('say').textContent=t;$('say').className=bad?'bad':'';sayT=setTimeout(()=>$('say').textContent='',bad?12000:5000)}
 function draw(){const s=cur();for(const k in tags){tags[k].classList.toggle('sel',panel===k);press(tags[k],panel===k)}press($('mixb'),panel==='mix');bench();
   $('car').replaceChildren(el('b',{textContent:carName(s)}),' '+(carName(s)===eng().name?'':eng().name));press($('slotA'),slot==='A');press($('slotB'),slot==='B');$('undo').disabled=!past.length;$('vanillaBox').hidden=!VANILLA||!packed(s.engine);$('vanilla').checked=looksLike(s,'vanilla');drawDiff();drawChanges();
-  placeTags();$('volume').value=glob.volume;$('hold').value=glob.hold;$('recGears').value=glob.rec;press($('neutral'),glob.neutral);press($('drive'),glob.demo);$('unit').textContent=glob.mph?'mph':'km/h'}
+  placeTags();$('volume').value=glob.volume;$('revs').value=glob.revs;$('hold').value=glob.revs?glob.load:glob.hold;$('revsName').textContent=glob.revs?'Load test '+heldRevs()+' rpm':'Load test: off';$('holdName').textContent=glob.revs?'Load '+percent(glob.load):'Hold gas';$('recGears').value=glob.rec;press($('neutral'),glob.neutral);press($('drive'),glob.demo);$('unit').textContent=glob.mph?'mph':'km/h'}
 
 // ---- top bar
 const flip=()=>{slot=other();moving='';push({gas,brake:brk})};
@@ -23,7 +23,8 @@ const turnKey=()=>Sound.send({ignition:state?0:1}), shift=d=>Sound.send({shift:d
 const pedal=(k,v)=>{if(k==='gas'){if(gas===v)return;gas=v}else{if(brk===v)return;brk=v}if(v&&glob.demo){glob.demo=0;push()}$(k).classList.toggle('down',!!v);Sound.send(v&&act?{[k]:v,act:0}:{[k]:v})};
 for(const k of['gas','brake']){const b=$(k);b.onpointerdown=ev=>{b.setPointerCapture(ev.pointerId);pedal(k,1)};b.onpointerup=b.onpointercancel=()=>pedal(k,0)}
 $('key').onclick=turnKey;$('up').onclick=()=>shift(1);$('down').onclick=()=>shift(-1);$('neutral').onclick=()=>toggle('neutral');$('drive').onclick=()=>toggle('demo');$('mixb').onclick=()=>openPanel('mix');$('unit').onclick=()=>toggle('mph');
-$('volume').oninput=ev=>{glob.volume=+ev.target.value;push()};$('hold').oninput=ev=>{glob.hold=+ev.target.value;push()};$('hold').ondblclick=()=>{glob.hold=0;push()};
+$('volume').oninput=ev=>{glob.volume=+ev.target.value;push()};$('hold').oninput=ev=>{glob[glob.revs?'load':'hold']=+ev.target.value;push()};$('hold').ondblclick=()=>{glob[glob.revs?'load':'hold']=0;push()};
+$('revs').oninput=ev=>{glob.revs=+ev.target.value;glob.demo=0;push()};$('revs').ondblclick=()=>{glob.revs=0;push()};
 const RUNS=['Test runs','Rev','Blip','Pull through the gears','Cruise','Limiter','Engine braking'];RUNS.forEach((t,i)=>$('run').append(el('option',{value:i,textContent:t})));$('run').onchange=ev=>{if(glob.demo){glob.demo=0;push()}Sound.send({act:+ev.target.value});ev.target.blur()};
 const HOLD={KeyW:'gas',ArrowUp:'gas',Space:'gas',KeyS:'brake',ArrowDown:'brake'},PRESS={KeyE:()=>shift(1),KeyQ:()=>shift(-1),KeyD:()=>toggle('demo'),KeyN:()=>toggle('neutral'),KeyV:flip,KeyI:turnKey,KeyP:()=>Sound.send({feature:1}),KeyJ:()=>Sound.send({feature:2})};
 addEventListener('keydown',ev=>{const t=ev.target,typing=t.type==='text';if((ev.ctrlKey||ev.metaKey)&&ev.code==='KeyZ'&&!typing){ev.preventDefault();return undo()}
@@ -34,7 +35,7 @@ addEventListener('blur',()=>{pedal('gas',0);pedal('brake',0)});addEventListener(
 
 // ---- what the engine reports back
 let lateSince=0;
-function onState(d,busy){frames.push({t:performance.now(),d});if(frames.length>8)frames.shift();gasNow=Math.max(gas,glob.hold,d.act||glob.demo?.6:0);liveCar=d;
+function onState(d,busy){frames.push({t:performance.now(),d});if(frames.length>8)frames.shift();gasNow=Math.max(gas,glob.revs?glob.load:glob.hold,d.act||glob.demo?.6:0);liveCar=d;
   $('needle').style.transform='scaleX('+Math.min(1,d.rpm/d.red)+')';$('rpm').textContent=d.state===0&&d.rpm<30?'off':d.state===1?'starting':d.rpm+' rpm';$('gear').textContent=d.gear||'N';$('speed').textContent=Math.round(d.kmh/(glob.mph?1.609:1));$('boost').textContent=air().turbo?'Turbo '+percent(d.boost):'';
   $('carNote').textContent=[d.air?'in the air':'',d.spin>5?'wheels spinning':'',d.warm<.97?'warming up, '+percent(d.warm):'',d.clog>.1?'filter '+percent(d.clog)+' blocked':''].filter(Boolean).join(', ');
   if(state!==d.state||!startedOnce){state=d.state;startedOnce=true;$('key').firstChild.textContent=state?'Stop engine':'Start engine'}if(act!==d.act){act=d.act;$('run').value=act}if(panel==='gearbox')drawGears();

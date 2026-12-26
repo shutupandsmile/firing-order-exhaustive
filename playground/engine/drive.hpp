@@ -4,7 +4,7 @@
 
 enum Act { FREE, REV, BLIP, PULL, CRUISE, LIMITER, COAST, RECORD };
 
-struct Pedals { std::atomic<double> gas{0}, hold{0}, brake{0}; std::atomic<int> shift{0}, style{1}, autoShift{1}, neutral{0}, demo{0}, hardLimit{0}, ignition{1}, act{0}, feature{0}; int recordGears = 3; };
+struct Pedals { std::atomic<double> gas{0}, hold{0}, brake{0}, revs{0}, load{0.25}; std::atomic<int> shift{0}, style{1}, autoShift{1}, neutral{0}, demo{0}, hardLimit{0}, ignition{1}, act{0}, feature{0}; int recordGears = 3; };
 
 struct Car {
     std::vector<double> ratio; double fin = 3.5, radius = 0.33, mass = 1500, torque = 500;
@@ -52,6 +52,7 @@ struct Driver {
         if (p.demo) { autoShift = true; ask = 0; script(neutral, brake); } else clock = 0;
         if (p.act != act) { act = p.act; at = 0; stage = 0; since = 0; begin(); }
         if (act) { at += dt; ask = 0; if (act != RECORD) p.ignition = on = true; if (!perform(p, brake, neutral, autoShift, on)) act = p.act = 0; }
+        const double held = p.demo || act ? 0 : p.revs.load(); if (held > 0) pull = std::max(p.gas.load(), p.load.load());
         const int style = p.style; const bool hard = p.hardLimit;
         if (const int f = p.feature.exchange(0)) road.add(f, v);
         ax += ((v - lastV) / dt - ax) * std::min(1.0, dt * 18); lastV = v; road.step(v, clampd(ax, -12, 12), dt);
@@ -62,7 +63,7 @@ struct Driver {
         if (state != RUN) { const bool lit = notRunning(e, dt, neutral, brake); e.shifter.gear = neutral ? 0 : gear; e.setThrottle(state == CRANK ? 0.1 * pull : 0); e.follow(rr * e.spec.redline, lit, state == CRANK && restT <= 0, false); return; }
         if (flare > 0) { flare -= dt; rr += (1.75 * idle - rr) * dt / 0.10; neutral = true; }
         if (stumble > 0) { stumble -= dt; e.dry = std::min(0.95, e.dry + 0.35 * std::min(1.0, stumble)); }
-        if (neutral) idleRevs(e, dt, brake); else inGear(e, dt, brake, ask, autoShift, style, hard);
+        if (held > 0 && flare <= 0 && shiftT <= 0) holdRevs(e, dt, brake, neutral, ask, style, held / red); else if (neutral) idleRevs(e, dt, brake); else inGear(e, dt, brake, ask, autoShift, style, hard);
         if (cut) { cutT -= dt; if (cutT <= 0) { cut = false; onT = 0.030 + 0.02 * r.uni(); } }
         else { onT -= dt; if (hard && pull > 0.3 && rr > 0.985 && onT <= 0) { cut = true; cutT = 0.035 + 0.022 * r.uni(); } }
         lazy += (r.bi() - lazy) * dt * 2.2; rr = std::min(1.02, std::max((box.dry + e.sparkOut > 0.02 || stumble > 0 ? 0.62 : 1.0) * idle, rr + lazy * 0.05 * dt));
@@ -146,6 +147,15 @@ private:
         gear = to = 1; shiftT = spin = 0; v = std::max(0.0, v - (3 + 7 * brake * std::min(1.0, 1.2 * road.grip())) * dt); gas += (pull - gas) * dt / 0.05; lastPull = 0; lashT = 0;
         if (cut) rr -= dt * 1.2; else if (pull > 0.02) rr += dt * up * pull * std::max(0.0, 1.05 - rr * 0.55) * smooth01((1.03 - rr) / 0.05);
         if (pull <= 0.02 && flare <= 0) rr -= (rr - low) * dt / (rr > low ? down : 0.25);
+    }
+
+    // Like a test bench: the revs stay where they are put, whatever the gas does. The gas then only sets how hard the engine works.
+    void holdRevs(Engine& e, double dt, double brake, bool neutral, int ask, int style, double want) {
+        const double low = idle * box.idleMul; rr += (low + (clampd(want, low, 0.97) - low) * (1 - brake) + 0.012 * box.tug - rr) * dt / 0.35;
+        gas += (pull * box.gasMul - gas) * dt / 0.04; spin = 0; bite += dt;
+        if (neutral) { v = std::max(0.0, v - 3 * dt); return; }
+        v = speedAt(gear, rr); slack(e, gas - (1 - gas) * rr * 0.35, dt); const int next = gear + ask;
+        if (ask && next >= 1 && next <= static_cast<int>(car.ratio.size())) change(e, next, style, 0.3 + 0.7 * pull);
     }
 
     void inGear(Engine& e, double dt, double brake, int ask, bool autoShift, int style, bool hard) {

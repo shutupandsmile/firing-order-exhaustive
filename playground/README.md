@@ -14,6 +14,8 @@ Download [`index.html`](index.html) and open it in a current Edge, Chrome or Fir
 | P, J | hit a pothole, jump (needs a road and some speed) |
 | Ctrl+Z | undo |
 
+**Load test:** move this slider and the engine stays at those revs, like on a test bench. "Hold gas" below it then becomes "Load": 0% is engine braking, around 20% is cruising, 100% is flat out up a hill. The gas pedal gives full load while you press it.
+
 Load/save keeps setups in your browser, or in a file you can share. Record makes a WAV of the same fixed drive every time, so two setups are easy to compare.
 
 ## What it adds to the simulator

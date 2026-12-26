@@ -37,7 +37,7 @@ const clean=raw=>{raw=obj(raw);const s=setup(),sw=obj(raw.sw),am=obj(raw.am),mix
 const cleanAll=(x,f)=>Object.fromEntries(Object.entries(obj(x)).map(([k,v])=>[named(k),f(v)]).filter(([k])=>k));
 const engineOnly=s=>({engine:s.engine,valve:s.valve,mix:s.mix,eq:s.eq,build:s.build,gear:s.gear});
 
-let engines=[],slot='A',slots={},glob={mic:3,volume:.6,demo:0,neutral:0,hold:0,rec:3,mph:0,road:stockRoad()},mine={},myEngines={},myGearings={},kept=null,canStore=true;
+let engines=[],slot='A',slots={},glob={mic:3,volume:.6,demo:0,neutral:0,hold:0,revs:0,load:.25,rec:3,mph:0,road:stockRoad()},mine={},myEngines={},myGearings={},kept=null,canStore=true;
 const other=()=>slot==='A'?'B':'A', cur=()=>slots[slot], eng=(s=cur())=>engines.find(e=>e.id===s.engine)??engines[0];
 const air=(s=cur())=>{const e=eng(s),a=s.build.air,turbo=a===2||a===0&&e.turbo>0,roots=a===3||a===0&&e.roots>0;return{turbo,roots,valve:turbo?(s.valve>=0?s.valve:e.turbo&&a!==1?(e.turbo===3?0:e.turbo):1):0}};
 const ratios=(s=cur())=>s.gear.ratios||eng(s).ratios, fin=(s=cur())=>s.gear.fin||eng(s).fin||3.5, red=(s=cur())=>eng(s).redline*s.build.redline;
@@ -45,7 +45,8 @@ const carOf=(s=cur())=>PACK.cars.find(c=>c.name===s.title&&c.engine===s.engine)?
 const topSpeed=(ratio,s=cur())=>red(s)*Math.PI/30/ratio/fin(s)*(eng(s).radius||.33)*3.6;
 const carName=s=>s.mine||s.title||eng(s).name;
 
-function message(s){const o={engine:s.engine,valve:s.valve,style:s.style,auto:s.auto,hard:s.hard,mic:glob.mic,volume:glob.volume,demo:glob.demo,neutral:glob.neutral,hold:glob.hold,ratios:(s.gear.ratios||[]).map(r=>r.toFixed(4)).join(','),'g.fin':s.gear.fin,'g.up':s.gear.up,'g.down':s.gear.down,'g.pull':s.gear.pull,'b.valve':s.valve};
+const heldRevs=()=>glob.revs?Math.max(eng().idle,Math.round(glob.revs*.95*red()/50)*50):0;      // glob.revs: 0 off, 1 just under the limit
+function message(s){const o={engine:s.engine,valve:s.valve,style:s.style,auto:s.auto,hard:s.hard,mic:glob.mic,volume:glob.volume,demo:glob.demo,neutral:glob.neutral,hold:glob.hold,revs:heldRevs(),load:glob.load,ratios:(s.gear.ratios||[]).map(r=>r.toFixed(4)).join(','),'g.fin':s.gear.fin,'g.up':s.gear.up,'g.down':s.gear.down,'g.pull':s.gear.pull,'b.valve':s.valve};
   for(const k of ALL)o['sw.'+k]=s.sw[k];for(const a of AMS)o['am.'+a[0]]=s.am[a[0]];for(const k in s.mix)o['mx.'+k]=s.mix[k];s.eq.forEach((v,i)=>o['eq.'+i]=v);for(const k in s.build)o['b.'+k]=s.build[k];for(const k in glob.road)o['r.'+k]=glob.road[k];o['r.gravity']=PACK.gravity;return o}
 const remember=()=>{try{localStorage.enginePlayground=JSON.stringify({slots,slot,glob,mine,myEngines,myGearings})}catch{canStore=false}};
 function push(extra){Sound.send({...message(cur()),...extra});remember();draw()}
